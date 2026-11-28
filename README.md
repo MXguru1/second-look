@@ -21,7 +21,7 @@ python3 launcher.py shop
 Built against MVP Profile 0.3 at `90d561d6185d3b5625f9d8055da4d259074af745`.
 The text pinned by the challenge rules, as of 11 November 2026, is MVP Profile 0.2 at `fd872b9221ae`. Section 6 of those two files is identical.
 
-Both networks are generated. Hosting is not done. Before a public deploy, replace the loopback partner URL.
+Both networks are generated. Hosting is not done. The upload steps are in `docs/HTTPS.md`. Before a public deploy, replace the loopback partner URL.
 
 ## Licence
 

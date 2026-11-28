@@ -229,7 +229,7 @@ def cmd_deploy() -> None:
     if fire != "fire it":
         fail('Refusing to deploy. Set SECOND_LOOK_FIRE to "fire it" only after you have reviewed the package.')
     say("Deploy is not wired to an account.")
-    say("When you want the two Cloudflare Pages projects, upload dist/second-look and, later, dist/harbour-hardware.")
+    say("Follow docs/HTTPS.md. Upload dist/second-look and dist/harbour-hardware as two Cloudflare Pages projects.")
     say("No token is read and nothing was uploaded.")
 
 

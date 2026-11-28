@@ -51,6 +51,22 @@ export function partnerRequest() {
 }
 
 /**
+ * Check the text an assistant asks to send to a partner. Only partnerRequest() may go.
+ * A model writes that text and the consent card shows its first 140 characters, so the
+ * page compares all of it.
+ * @param {unknown} requestText
+ */
+export function gatePartnerRequest(requestText) {
+  if (requestText === partnerRequest()) {
+    return { ok: true };
+  }
+  return {
+    ok: false,
+    reason: "Refused. Nothing was sent. This page sends a partner only the text it shows on the page, and this request was different. Call again with the partnerRequest field from website_get_supplier, exactly as given, with nothing added.",
+  };
+}
+
+/**
  * Score a message with this shop's own domain. A model reply is not an input.
  * @param {string} message
  */

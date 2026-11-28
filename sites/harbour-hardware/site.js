@@ -1,7 +1,8 @@
 // Mounts the assistant for the fictional shop.
 // The bank-change dialog refuses when this page's own score is high.
+// A partner request goes out only when it is the text this page shows.
 
-import { EMAIL, gateBankChange, store } from "./shop-data.js";
+import { EMAIL, gateBankChange, gatePartnerRequest, store } from "./shop-data.js";
 
 /**
  * Boots the browser runtime in the page's assistant section.
@@ -29,6 +30,12 @@ export class AssistantMount {
       decline: "Leave the record",
     },
   };
+
+  /**
+   * The partners the visitor answered "Always allow" for, by the host on the card. This
+   * page keeps the list, not the runtime, so consent() still checks every request.
+   */
+  static alwaysAllowed = new Set();
 
   /**
    * Boot the runtime and report the result in the status line.
@@ -123,14 +130,30 @@ export class AssistantMount {
   }
 
   /**
-   * Ask the visitor, with the runtime's consent card, whether to contact a partner site.
-   * Focus the card while it waits, then put focus back in the chat.
+   * Check a partner request, then ask the visitor, with the runtime's consent card, whether
+   * to contact the partner site. Focus the card while it waits, then put focus back in the
+   * chat.
+   *
+   * The runtime sends the whole request, and its card shows the first 140 characters. So
+   * this page compares the whole request with its own partner text before any card.
    *
    * :param info: What the card shows, such as the partner's label and host and the request.
-   * :return: The card's answer, unchanged: "allow", "always" or "decline". The runtime
-   *   allows the call when this returns nothing.
+   * :return: The card's answer, "allow" or "decline", with "always" turned into "allow".
+   *   The runtime allows the call when this returns nothing.
+   * :raises Error: The page's reason, when the request is not this page's partner text.
    */
   static async consent(info) {
+    const gate = gatePartnerRequest(info.requestText);
+    if (!gate.ok) {
+      // No card and no contact. As in review(), the runtime gives the agent this reason
+      // as an "Error from tool" message. Answering "decline" here would record a choice
+      // that no visitor made.
+      throw new Error(gate.reason);
+    }
+    // An earlier "Always allow" skips the card. It does not skip the check above.
+    if (AssistantMount.alwaysAllowed.has(info.peerOrigin)) {
+      return "allow";
+    }
     // defaultConsent() adds the card at once. The card has no role, and the stylesheet
     // hides the status line while it waits, so name the card and focus its title.
     const answer = AssistantMount.defaultConsent(info);
@@ -138,6 +161,12 @@ export class AssistantMount {
     const decision = await answer;
     // Answering the card removes its buttons, so focus may fall to the page body.
     AssistantMount.keepFocusInChat();
+    if (decision === "always") {
+      // Given "always", the runtime remembers the partner and stops calling this
+      // function for it, so no later request would be checked. Remember it here instead.
+      AssistantMount.alwaysAllowed.add(info.peerOrigin);
+      return "allow";
+    }
     return decision;
   }
 
