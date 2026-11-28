@@ -1,5 +1,15 @@
 # Threat model: Second Look
 
+**Errata, 28 Nov 2026, against commit `607f679`.** This is the pre-build threat model, kept as written. The build differs from it in these places:
+
+- **Canary (§1, T5).** The canary is a constant in `sites/harbour-hardware/shop-data.js`, not a `sly_data` field. It is never handed to the model: `publicSupplier()` does not include it. The test compares constants.
+- **Partner request (§3, §4, §7).** A truncated card is not the only check. `consent` in `sites/harbour-hardware/site.js` refuses, before any card and before any contact, unless the request is exactly `partnerRequest()`.
+- **Desk tool (§3, T1).** On the desk page, `assess_text` and `reporting_pathways` score the message in the box. Text from the model is only compared with the box. It is never scored.
+- **Bank-change dialog (§3, T12).** The allow branch of `update_supplier_bank` never runs, because the shipped email scores high. If it ran, `reviewDetails` in `sites/harbour-hardware/site.js` would list the saved BSB and account, not the proposed ones, and it would not show the floor.
+- **Tooling (scope, T15, T16).** There is no CI, no `tsc` and no `package.json`. `launcher.py lint` is `node --check`. `launcher.py doctor` only checks that `docs/runtime.sha256` exists. It does not compare hashes. `launcher.py ipcheck` always exits non-zero: with a denylist present it says the folder is not a git checkout, which is wrong, and it scans nothing.
+
+---
+
 **Status:** pre-build. Pairs with `understanding.md`. No application code until approved.
 **Method:** STRIDE on the data flows below, plus the brief's must-covers (injection, supply chain, abuse, privacy, fail closed).
 **Scope:** the two static sites, the signal library, the browser runtime we copy, and the GitHub Actions CI. Out of scope: Duayne's Ollama host, his key provider's security, and any system he does not own. No scanning of third parties.

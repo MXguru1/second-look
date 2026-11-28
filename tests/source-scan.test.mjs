@@ -30,3 +30,16 @@ test("our code does not fetch, and does not swallow errors", () => {
     }
   }
 });
+
+test("our code does not read browser storage or cookies, and does not log to the console", () => {
+  const banned = ["localStorage", "sessionStorage", "document.cookie", "console.log("];
+  for (const root of [join(ROOT, "signals"), join(ROOT, "sites")]) {
+    for (const path of filesUnder(root)) {
+      if (path.split("/").includes("runtime") || path.endsWith("confusables.map.js")) continue;
+      const text = readFileSync(path, "utf8");
+      for (const token of banned) {
+        assert.equal(text.includes(token), false, `${path} contains ${token}`);
+      }
+    }
+  }
+});

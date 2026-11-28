@@ -1,5 +1,14 @@
 # Understanding report: Second Look
 
+**Errata, 28 Nov 2026, against commit `607f679`.** This is the pre-build plan, kept as written. The build differs from it in these places:
+
+- **Router (§6.7, §7).** Both manifests publish a loopback Ollama router, `http://127.0.0.1:11434/v1`, with model `qwen2.5:7b`. Hosted Otari as the default was the plan here. It is not what is published.
+- **Canary (§6.5, §7).** The canary is a constant in `sites/harbour-hardware/shop-data.js`. It is not a `sly_data` field, and it is never handed to the model: `publicSupplier()` does not include it. The test in `tests/harbour.test.mjs` compares constants. It does not read an outbound request.
+- **Partner request (§6.5).** The shop does not rely on a card that shows 140 characters. `consent` in `sites/harbour-hardware/site.js` refuses, before any card and before any contact, unless the request is exactly `partnerRequest()`.
+- **Desk tool (§6.3, §6.4).** On the desk page, `assess_text` and `reporting_pathways` score the message in the box, as the form does. Text from the model is only compared with the box. It is never scored.
+
+---
+
 **Status:** pre-build. No application code until Duayne approves this file, `threat_model.md` and `file_list.md`.
 **Written:** 28 Nov 2026, Brisbane (research done 27 Nov 2026 20:10 UTC).
 **Chosen concept:** Second Look. Patch Pulse stays the backup and is not designed here.

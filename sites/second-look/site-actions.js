@@ -6,9 +6,8 @@ import { assessFromPage } from "./signals/actions-core.js";
 
 const TEXT = {
   type: "string",
-  minLength: 1,
   maxLength: 20000,
-  description: "The message in the box on this page, word for word.",
+  description: "Leave this out: the page reads the box. If you pass it, it must be the message in the box, word for word.",
 };
 
 class SiteActions {
@@ -23,12 +22,11 @@ class SiteActions {
   static assessTextAction() {
     return {
       name: "assess_text",
-      description: "Score the message in the box on this page with this site's rules. Pass that message as text. If your text is not the message in the box, the page refuses and scores nothing. Uses the domain in the page field, never a domain from the message or from you. Returns floor, signals and steps. Call before saying anything about risk.",
+      description: "Score the message in the box on this page with this site's rules. Call it with no text: the page reads the box. If you do pass text and it is not the message in the box, the page refuses and scores nothing. Uses the domain in the page field, never a domain from the message or from you. Returns floor, signals and steps. Call before saying anything about risk.",
       effect: "read",
       inputSchema: {
         type: "object",
         additionalProperties: false,
-        required: ["text"],
         properties: { text: TEXT },
       },
       execute: SiteActions.assessText,
@@ -36,7 +34,7 @@ class SiteActions {
   }
 
   /**
-   * @param {{ text: string }} args
+   * @param {{ text?: string }} args
    */
   static assessText(args) {
     return SiteActions.scoreBox(args);
@@ -45,12 +43,11 @@ class SiteActions {
   static pathwaysAction() {
     return {
       name: "reporting_pathways",
-      description: "Next steps from a fresh score of the message in the box on this page. There is no floor argument. Call after assess_text, with the same text. If your text is not the message in the box, the page refuses.",
+      description: "Next steps from a fresh score of the message in the box on this page. Call it with no text, after assess_text. There is no floor argument. If you do pass text and it is not the message in the box, the page refuses.",
       effect: "read",
       inputSchema: {
         type: "object",
         additionalProperties: false,
-        required: ["text"],
         properties: { text: TEXT },
       },
       execute: SiteActions.pathways,
@@ -58,7 +55,7 @@ class SiteActions {
   }
 
   /**
-   * @param {{ text: string }} args
+   * @param {{ text?: string }} args
    */
   static pathways(args) {
     const scored = SiteActions.scoreBox(args);
@@ -88,9 +85,10 @@ class SiteActions {
   }
 
   /**
-   * Score the message in the box, as the form does. The text from the model is only
-   * compared with it, so a model cannot leave out or change what is scored.
-   * @param {{ text: string }} args
+   * Score the message in the box, as the form does. A model that passes no text gets the
+   * box scored. A model that passes text has it compared with the box and nothing more,
+   * so a model cannot leave out or change what is scored.
+   * @param {{ text?: string }} args
    */
   static scoreBox(args) {
     const message = SiteActions.messageFromPage();
@@ -100,9 +98,9 @@ class SiteActions {
     if (message.trim() === "") {
       return { ok: false, reason: "Refused. Nothing was scored. The message box on this page is empty. Paste the message there first." };
     }
-    const text = args && typeof args.text === "string" ? args.text : "";
-    if (SiteActions.oneLine(text) !== SiteActions.oneLine(message)) {
-      return { ok: false, reason: "Refused. Nothing was scored. That text is not the message in the box on this page. Put the same message in the box and in the chat, or use the form on this page." };
+    const text = args && typeof args.text === "string" ? SiteActions.oneLine(args.text) : "";
+    if (text !== "" && text !== SiteActions.oneLine(message)) {
+      return { ok: false, reason: "Refused. Nothing was scored. That text is not the message in the box on this page. Put that message in the box, or ask for the box to be scored as it is." };
     }
     return assessFromPage(message);
   }

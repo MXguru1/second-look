@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import test from "node:test";
 import { assess } from "../signals/assess.js";
 import { highlightSegments } from "../signals/highlight.js";
@@ -112,4 +113,44 @@ test("gift card language is high on its own", () => {
   assert.equal(result.ok, true);
   if (!result.ok) return;
   assert.equal(result.floor, "high");
+});
+
+test("a paste at the size cap is scored quickly, even one shaped to stall a slow pattern", () => {
+  // Scored in a child process, so a scan that hangs fails this test and does not hang the suite.
+  const script = `
+    import { assess } from ${JSON.stringify(new URL("../signals/assess.js", import.meta.url).href)};
+    const host = "a".repeat(63) + "." + "b".repeat(63) + "." + "c".repeat(63) + "." + "d".repeat(59);
+    const pastes = [
+      "a.b ".repeat(5000),
+      Array.from({ length: 78 }, (_, i) => (i % 10) + host.slice(1)).join(" "),
+      Array.from({ length: 2000 }, (_, i) => "xn--a" + i + ".b").join(" ").slice(0, 20000),
+      "urgent bank details have changed ".repeat(606),
+      "a".repeat(19999) + "_",
+      "a.".repeat(9999) + "_",
+      " ".repeat(19999) + "x",
+      "?!.:".repeat(5000),
+      ("a".repeat(30) + "_ ").repeat(625),
+    ];
+    for (const paste of pastes) {
+      if (paste.length > 20000) throw new Error("a test paste is over the cap");
+      const result = assess(paste, { knownGoodDomains: ["x" + host.slice(1)] });
+      if (result.ok !== true) throw new Error("a paste at the cap was not scored");
+    }
+  `;
+  // The scan takes milliseconds. Ten seconds is the alarm, not the target.
+  execFileSync(process.execPath, ["--input-type=module", "-e", script], { timeout: 10000, stdio: "pipe" });
+});
+
+test("no step says a message is safe or guaranteed", () => {
+  const pastes = ["Invoice 12 is attached.", "Look at https://example.com/bill", "Bank details have changed. Urgent."];
+  for (const paste of pastes) {
+    const result = assess(paste, { knownGoodDomains: [] });
+    assert.equal(result.ok, true);
+    if (!result.ok) return;
+    assert.ok(result.steps[0].includes("not a guarantee"));
+    for (const step of result.steps) {
+      assert.equal(step.includes("guarantee") && !step.includes("not a guarantee"), false, step);
+      assert.equal(step.includes("safe") && !step.includes("not the same as safe to pay"), false, step);
+    }
+  }
 });

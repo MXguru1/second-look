@@ -1,5 +1,14 @@
 # File list: Second Look
 
+**Errata, 28 Nov 2026, against commit `607f679`.** This is the pre-build file list, kept as written. The tree differs from it in these places:
+
+- **Router.** Both `agent-manifest.json` files publish a loopback Ollama router, `http://127.0.0.1:11434/v1`, not Otari. So `connect-src` in both `_headers` files also lists loopback addresses.
+- **Tooling.** There is no `package.json`, no `package-lock.json`, no `tsconfig.json` and no `.github/workflows/ci.yml`. So there is no `npm ci`, no `tsc` and no CI. `launcher.py lint` is `node --check`. `launcher.py doctor` only checks that `docs/runtime.sha256` exists. `launcher.py ipcheck` always exits non-zero: with a denylist present it says the folder is not a git checkout, which is wrong, and it scans nothing.
+- **Bind address.** `launcher.py` line 18 binds the local servers to `0.0.0.0`, which is every interface. `scripts/serve_site.mjs` on its own defaults to `127.0.0.1`. Open the sites as `127.0.0.1:8080` and `localhost:8081`.
+- **Listed here and not in the tree at this commit.** `.env.example`, `ipcheck.denylist.example`, `docs/DEPENDENCIES.md`, `docs/DEMO_SCRIPT.md`, `docs/DEVPOST.md`, `sites/second-look/developer.html`, `sites/second-look/data/pathways.json`, `sites/harbour-hardware/fixtures/email.js`, a `tests/` folder inside each site, and `tests/skeleton.test.mjs`, `tests/phrases.test.mjs`, `tests/injection.test.mjs` and `tests/limits.test.mjs`. The pathway text is in `signals/pathways.js`. The email fixture is in `sites/harbour-hardware/shop-data.js`. The tests are the six files in `tests/`.
+
+---
+
 **Status:** pre-build. Anything not on this list needs approval before it is added.
 **Repo:** a new public repository, not the Grok app-builder shell. These three documents are the review copy. They move into that repository on the first "fire it".
 **Generated** means a script writes it and a human does not edit it. **Hand** means we write it. **Vendored** means copied from `cognizant-ai-labs/agentic-web` at `90d561d6185d3b5625f9d8055da4d259074af745` and not modified.

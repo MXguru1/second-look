@@ -62,7 +62,7 @@
           ]
         }
       },
-      "instructions": "\nYou help the {site_name} assistant by scoring one message. Your answer goes to that assistant, not to the visitor.\n{grounding_rules}\nHow to work:\n- Call website_assess_text with the message text. Then call website_reporting_pathways with the same text.\n- Return the floor word from website_assess_text and the steps from website_reporting_pathways, as short plain text.\n- Do not invent a lower floor. Do not say the message is safe.\n",
+      "instructions": "\nYou help the {site_name} assistant by scoring one message. Your answer goes to that assistant, not to the visitor.\n{grounding_rules}\nHow to work:\n- Call website_assess_text, then website_reporting_pathways.\n- If those tools do not require text, pass none: the page scores the message in its own box. If they require text, pass the message text, the same to both.\n- Return the floor word from website_assess_text and the steps from website_reporting_pathways, as short plain text.\n- Do not invent a lower floor. Do not say the message is safe.\n",
       "tools": []
     }
   ]

@@ -3,9 +3,10 @@
  * Scamwatch "what to do": https://www.scamwatch.gov.au/stop-check-protect/what-to-do-if-youve-been-scammed
  * Scamwatch report: https://www.scamwatch.gov.au/report-a-scam
  * IDCARE number is the one Scamwatch publishes (1800 595 160). https://www.idcare.org/
- * The police-report link is not hardcoded: copy it from the live Scamwatch page
- * before deploy. Until then the step points at Scamwatch, which tells people
- * how to make that report.
+ * Police report: https://www.cyber.gov.au/report-and-recover/report is the link behind
+ * "report to the police online" on the Scamwatch "what to do" page. Copied from that
+ * page on 28 Nov 2026. The cyber.gov.au page itself was not opened then, so open it
+ * once before deploy.
  */
 
 /**
@@ -23,6 +24,7 @@ export function stepsFor(floor, bankChange) {
     steps.push(
       "If money has already moved, contact your bank or card provider now and ask them to stop the payment. Scamwatch: https://www.scamwatch.gov.au/stop-check-protect/what-to-do-if-youve-been-scammed",
     );
+    steps.push("If money has already moved, you can also make an official report to the police online: https://www.cyber.gov.au/report-and-recover/report");
   }
   if (floor === "high" || floor === "medium" || bankChange) {
     steps.push("Report the approach to Scamwatch: https://www.scamwatch.gov.au/report-a-scam");

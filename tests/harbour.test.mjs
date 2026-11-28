@@ -95,3 +95,23 @@ test("the consent hook refuses other text before any card, and Always allow does
     AssistantMount.alwaysAllowed.clear();
   }
 });
+
+test("each site shares reads on its bridge and nothing else", async () => {
+  const collect = async (file) => {
+    const { registerActions } = await import(file);
+    const found = [];
+    registerActions({ register: (definition) => found.push(definition) });
+    return found;
+  };
+  const shop = await collect("../sites/harbour-hardware/bridge/bridge-actions.js");
+  const desk = await collect("../sites/second-look/bridge/bridge-actions.js");
+  assert.deepEqual(shop.map((action) => action.name), ["get_supplier"]);
+  assert.deepEqual(desk.map((action) => action.name).sort(), ["assess_text", "reporting_pathways"]);
+  for (const action of [...shop, ...desk]) {
+    assert.equal(action.effect, "read");
+    assert.equal(action.availability, "bridge");
+  }
+  // The shop names its callers. The desk's reads are for any site.
+  assert.equal(shop[0].callerOrigins.includes("*"), false);
+  assert.deepEqual(desk[0].callerOrigins, ["*"]);
+});

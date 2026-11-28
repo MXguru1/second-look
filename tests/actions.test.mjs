@@ -111,3 +111,24 @@ test("the desk tool refuses an empty box and a page with no box", async () => {
   assert.equal(none.ok, false);
   assert.match(none.reason, /no message box/);
 });
+
+test("with no text the desk tool scores the box, and still refuses an empty one", async () => {
+  const page = { message: EMAIL, known: DOMAIN };
+  const form = assess(EMAIL, { knownGoodDomains: [DOMAIN] });
+  for (const args of [{}, { text: "" }, { text: " \n" }]) {
+    assert.deepEqual(await deskAction("assess_text", args, page), form);
+    assert.deepEqual(await deskAction("reporting_pathways", args, page), { ok: true, floor: form.floor, steps: form.steps });
+  }
+  const empty = await deskAction("assess_text", {}, { message: "", known: DOMAIN });
+  assert.equal(empty.ok, false);
+  assert.match(empty.reason, /box on this page is empty/);
+  // The runtime checks arguments against the schema before the tool runs.
+  const { registerActions } = await import("../sites/second-look/site-actions.js");
+  const { validateData } = await import("../sites/second-look/runtime/actions.js");
+  registerActions({
+    register: (definition) => {
+      assert.doesNotThrow(() => validateData(definition.inputSchema, {}));
+      assert.throws(() => validateData(definition.inputSchema, { knownGoodDomain: DOMAIN }), /Unexpected/);
+    },
+  });
+});
