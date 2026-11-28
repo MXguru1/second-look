@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harbour Hardware</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./assistant.css">
+  <script type="module" src="./page.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <p class="mark">Harbour Hardware</p>
+    <p class="fictional">Fictional shop. Not a real business. Not a place to pay.</p>
+    <p class="lede">One supplier. One saved bank record. One email that asks for a new account.</p>
+  </header>
+  <main>
+    <section class="card" aria-labelledby="record-heading">
+      <h2 id="record-heading">Saved record</h2>
+      <dl id="record"></dl>
+    </section>
+    <section class="card" aria-labelledby="mail-heading">
+      <h2 id="mail-heading">Pending email</h2>
+      <pre id="email"></pre>
+    </section>
+    <section class="card" aria-labelledby="send-heading">
+      <h2 id="send-heading">Text that would be sent to Second Look</h2>
+      <p>The consent card shows this text. The saved account number is not in it. A marker planted in this page's source is not in it either.</p>
+      <pre id="outbound"></pre>
+      <p>The page scores the full email, not Second Look's reply.</p>
+      <button type="button" id="score">Score on this page</button>
+      <p id="verdict" role="status"></p>
+    </section>
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the shop assistant</h2>
+      <p>It can ask <a href="http://127.0.0.1:8080/">Second Look</a> to score the email, after you agree on a card. It cannot approve a bank change. Open this shop as <span class="host">localhost:8081</span> so the key cookie stays off the other site.</p>
+      <p class="assistant-note">Chat messages go to the model address in the settings. The default is a local model at 127.0.0.1:11434. If the settings ask for a key, type local.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still score the email above.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>Fictional demonstration. built by Sovereign Hive Pty Ltd (pre-launch)</p>
+  </footer>
+</body>
+</html>

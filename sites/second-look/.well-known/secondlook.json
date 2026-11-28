@@ -1,0 +1,18 @@
+{
+  "protocol": "secondlook-link/v1",
+  "exports": [
+    {
+      "network": "second_look",
+      "front_man": "desk",
+      "aliases": [
+        "second_look",
+        "desk"
+      ],
+      "url": "second_look"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

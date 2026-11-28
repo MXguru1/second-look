@@ -1,0 +1,117 @@
+:root {
+  color-scheme: light;
+  --ink: #1c1915;
+  --paper: #f3efe4;
+  --card: #fffdf8;
+  --line: #d9d0c1;
+  --high: #8c2f2f;
+  --medium: #8a5a12;
+  --low: #2f5d50;
+  --none: #3f4a44;
+  --mark: #f3dfb0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.125rem/1.5 Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+}
+
+button, input, textarea { font: inherit; }
+
+.top, main, footer {
+  width: min(42rem, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+.top { padding: 2.5rem 0 0.5rem; }
+
+.mark {
+  margin: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lede { font-size: 1.45rem; line-height: 1.35; }
+
+label { display: block; margin: 1.25rem 0 0.4rem; font-weight: 700; }
+
+input, textarea {
+  width: 100%;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: var(--card);
+  color: var(--ink);
+}
+
+textarea { resize: vertical; min-height: 14rem; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.7rem 1.1rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--medium);
+  outline-offset: 2px;
+}
+
+#example, #clear {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+}
+
+.note { min-height: 1.5rem; }
+
+.result {
+  margin: 1.5rem 0 2rem;
+  padding: 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+}
+
+.floor-label { margin: 0; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8rem; }
+
+.floor { margin: 0.2rem 0 1rem; font-size: 3rem; line-height: 1; }
+
+.floor.high { color: var(--high); }
+.floor.medium { color: var(--medium); }
+.floor.low { color: var(--low); }
+.floor.none { color: var(--none); }
+
+#signals, #steps { padding-left: 1.2rem; }
+
+mark {
+  background: var(--mark);
+  color: inherit;
+  padding: 0 0.15rem;
+}
+
+pre {
+  white-space: pre-wrap;
+  font: 1rem/1.45 ui-monospace, "Cascadia Code", monospace;
+  background: var(--paper);
+  padding: 0.9rem;
+  border-radius: 0.4rem;
+}
+
+footer { padding-bottom: 3rem; color: #4e473f; font-size: 1rem; }
+
+#agent-app input,
+#agent-app textarea,
+#agent-app select { width: auto; }
+
+#agent-app button { border-radius: 0.4rem; }

@@ -1,0 +1,25 @@
+# Cloudflare Pages. Do not add X-Frame-Options or frame-ancestors.
+
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+
+/harbour_accounts.network.json
+  Access-Control-Allow-Origin: *
+
+/links.json
+  Access-Control-Allow-Origin: *
+
+/agent-mcp.json
+  Access-Control-Allow-Origin: *
+
+/.well-known/harbourhardware.json
+  Access-Control-Allow-Origin: *
+
+/.well-known/harbourhardware-agent.json
+  Access-Control-Allow-Origin: *
+
+/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'
+
+/
+  Content-Security-Policy: default-src 'self'; script-src 'self' blob:; style-src 'self'; connect-src 'self' http://127.0.0.1:11434 http://localhost:11434 http://127.0.0.1:8080 http://localhost:8080 http://127.0.0.1:8081 http://localhost:8081 https://api.otari.ai https://openrouter.ai; frame-src 'self' http://127.0.0.1:8080 http://localhost:8080 http://127.0.0.1:8081 http://localhost:8081; worker-src 'self' blob:; img-src 'self' data:; object-src 'none'; base-uri 'self'

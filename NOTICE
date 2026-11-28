@@ -1,0 +1,18 @@
+Second Look
+Copyright 2026 Sovereign Hive Pty Ltd
+
+This product includes a planned copy of the browser runtime from
+https://github.com/cognizant-ai-labs/agentic-web at commit
+90d561d6185d3b5625f9d8055da4d259074af745
+which is itself based on nsdeploy commit 53a787c, both under the Apache License 2.0.
+That copy is in sites/second-look/runtime, unchanged.
+The tree hash of docs/runtime.sha256 is recorded in that file's own checksum line in the build log.
+Commit of the source repository: 90d561d6185d3b5625f9d8055da4d259074af745.
+
+The file signals/confusables.map.js is derived from Unicode confusables.txt,
+version 18.0.0, dated 2026-08-06.
+Copyright 2026 Unicode, Inc.
+Unicode and the Unicode Logo are registered trademarks of Unicode, Inc.
+in the U.S. and other countries.
+https://www.unicode.org/license.txt
+https://www.unicode.org/reports/tr39

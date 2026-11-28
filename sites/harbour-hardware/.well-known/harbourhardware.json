@@ -1,0 +1,18 @@
+{
+  "protocol": "harbourhardware-link/v1",
+  "exports": [
+    {
+      "network": "harbour_accounts",
+      "front_man": "clerk",
+      "aliases": [
+        "harbour_accounts",
+        "clerk"
+      ],
+      "url": "harbour_accounts"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

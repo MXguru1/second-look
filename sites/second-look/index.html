@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Second Look</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./assistant.css">
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <p class="mark">Second Look</p>
+    <p class="lede">Paste a message before you pay, or before an agent pays for you. The verdict comes from rules in this page, not from a model’s opinion.</p>
+  </header>
+  <main>
+    <form id="desk" autocomplete="off">
+      <label for="known">A domain you already trust for this sender</label>
+      <input id="known" name="known" type="text" spellcheck="false" autocapitalize="off" placeholder="harbourtimber.com.au">
+      <label for="message">The message, invoice or link, as text</label>
+      <textarea id="message" name="message" rows="12" required placeholder="Paste the email here. Do not include a password."></textarea>
+      <div class="actions">
+        <button type="submit">Assess this text</button>
+        <button type="button" id="example">Fill the example</button>
+        <button type="button" id="clear">Clear</button>
+      </div>
+      <p class="note" id="status" role="status"></p>
+    </form>
+    <section id="result" class="result" hidden>
+      <p class="floor-label">Verdict</p>
+      <p id="floor" class="floor"></p>
+      <ul id="signals"></ul>
+      <h2>What to do now</h2>
+      <ol id="steps"></ol>
+      <h2>Where those words sit</h2>
+      <pre id="marked"></pre>
+    </section>
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Second Look</h2>
+      <p>The assistant can explain the same score. It cannot change it, and it cannot pay anyone.</p>
+      <p class="assistant-note">Messages you type in the chat go to the model address in the settings. The default is a local model at 127.0.0.1:11434. If the settings ask for a key, type local. Nothing you paste is sent until you ask the assistant.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the form above.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>Second opinion, not a guarantee. Nothing you paste is stored on a server. The form's verdict is the one that counts. If the assistant disagrees, trust the form. The fictional shop that calls this site is Harbour Hardware, opened as localhost port 8081. <a href="./interop.html">Interop checks</a>.</p>
+    <p>built by Sovereign Hive Pty Ltd (pre-launch)</p>
+  </footer>
+  <script type="module" src="./page.js"></script>
+</body>
+</html>

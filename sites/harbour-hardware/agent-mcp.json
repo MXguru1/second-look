@@ -1,0 +1,7 @@
+{
+  "protocol": "harbourhardware-agent-mcp/v1",
+  "network": "harbour_accounts",
+  "front_man": "clerk",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

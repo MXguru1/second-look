@@ -1,0 +1,10 @@
+.env*
+*.pem
+*.key
+.mcp.json
+ipcheck.denylist
+vault/
+node_modules/
+dist/
+sites/second-look/signals/
+sites/harbour-hardware/signals/

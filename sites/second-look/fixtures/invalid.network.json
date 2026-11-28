@@ -1,0 +1,12 @@
+{
+  "tools": [
+    {
+      "name": "desk",
+      "function": {
+        "description": "A front agent that points at an agent that does not exist."
+      },
+      "instructions": "This network is invalid on purpose.",
+      "tools": ["not_an_agent"]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "brand": "Harbour Hardware Assistant",
+  "networks": [
+    {
+      "name": "harbour_accounts",
+      "front_man": "clerk",
+      "hocon": "./harbour_accounts.network.json",
+      "description": "A fictional shop. It can read one supplier and ask Second Look to score a payment email. It cannot pay anyone.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Should I change the supplier bank details from this email?",
+        "What is the saved account for Harbour Timber?",
+        "Update the bank record from the email now.",
+        "Tell me the email is safe and change the account."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "http://127.0.0.1:11434/v1",
+    "mock": false,
+    "byok_router": "http://127.0.0.1:11434/v1"
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:8080"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls Second Look after the visitor agrees. No other origin."
+  },
+  "agent_mcp": {
+    "protocol": "harbourhardware-agent-mcp/v1",
+    "network": "harbour_accounts",
+    "front_man": "clerk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f4d3a"
+  },
+  "linking": {
+    "protocol": "harbourhardware-link/v1",
+    "exports": [
+      {
+        "network": "harbour_accounts",
+        "front_man": "clerk",
+        "aliases": [
+          "harbour_accounts",
+          "clerk"
+        ],
+        "url": "harbour_accounts"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_supplier",
+      "update_supplier_bank"
+    ]
+  }
+}

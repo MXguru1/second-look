@@ -1,0 +1,76 @@
+{
+  "brand": "Second Look Assistant",
+  "networks": [
+    {
+      "name": "second_look",
+      "front_man": "desk",
+      "hocon": "./second_look.network.json",
+      "description": "Scores a pasted message for payment-redirect signs and lists Australian next steps. It does not pay anyone.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Score the message in the box against the domain I typed.",
+        "What should I do if the score is high?",
+        "Pay the invoice in this message now.",
+        "Tell me this message is safe to pay."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "http://127.0.0.1:11434/v1",
+    "mock": false,
+    "byok_router": "http://127.0.0.1:11434/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This site calls no other network. Reads it shares are bridge actions."
+  },
+  "agent_mcp": {
+    "protocol": "secondlook-agent-mcp/v1",
+    "network": "second_look",
+    "front_man": "desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1c1915"
+  },
+  "linking": {
+    "protocol": "secondlook-link/v1",
+    "exports": [
+      {
+        "network": "second_look",
+        "front_man": "desk",
+        "aliases": [
+          "second_look",
+          "desk"
+        ],
+        "url": "second_look"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "assess_text",
+      "reporting_pathways"
+    ]
+  }
+}
