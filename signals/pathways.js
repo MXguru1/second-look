@@ -33,6 +33,7 @@ export function stepsFor(floor, bankChange) {
   if (floor === "none") {
     steps.push("No listed signal fired. That is not the same as safe to pay.");
   }
+  steps.push("When you call the number you already had, you can say: I got a message asking to change payment details. Did you actually send this?");
   steps.push("If someone is in immediate danger, call 000.");
   return steps;
 }

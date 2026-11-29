@@ -73,13 +73,12 @@ export function assess(text, options = {}) {
     let unicode = "";
     try {
       unicode = hostToUnicode(host);
-    } catch (err) {
-      const message = err instanceof Error ? err.message : "decode failed";
+    } catch {
       signals.push({
         id: "punycode-undecodable",
         level: "medium",
         evidence: host,
-        detail: `A hostname could not be decoded (${message}).`,
+        detail: "A website address in the message is written in a way that cannot be read.",
       });
       continue;
     }
@@ -88,7 +87,7 @@ export function assess(text, options = {}) {
         id: "punycode-label",
         level: "medium",
         evidence: host,
-        detail: `Punycode in the message decodes to ${unicode}.`,
+        detail: `This web address uses disguised letters. It reads as ${unicode}.`,
       });
     }
     for (const good of known) {
@@ -98,7 +97,7 @@ export function assess(text, options = {}) {
           id: "lookalike-skeleton",
           level: "high",
           evidence: host,
-          detail: `${unicode} uses lookalike characters for ${good}.`,
+          detail: `The address ${unicode} uses disguised letters to look like ${good}.`,
         });
         continue;
       }
@@ -109,14 +108,14 @@ export function assess(text, options = {}) {
           id: "lookalike-distance",
           level: "high",
           evidence: host,
-          detail: `${unicode} is one character away from ${good}.`,
+          detail: `The address ${unicode} is one character different from ${good}.`,
         });
       } else if (distance === 2 && shorter >= 10) {
         signals.push({
           id: "lookalike-distance",
           level: "medium",
           evidence: host,
-          detail: `${unicode} is two characters away from ${good}.`,
+          detail: `The address ${unicode} is two characters different from ${good}.`,
         });
       }
     }
@@ -126,7 +125,7 @@ export function assess(text, options = {}) {
       id: "known-good-missing",
       level: "low",
       evidence: "",
-      detail: "Lookalike check was not run, because no known-good domain was given.",
+      detail: "No old bill was given, so the addresses were not compared.",
     });
   }
   signals.push(...scanPhrases(text));

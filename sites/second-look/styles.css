@@ -36,7 +36,84 @@ button, input, textarea { font: inherit; }
   text-transform: uppercase;
 }
 
-.lede { font-size: 1.45rem; line-height: 1.35; }
+h1 { margin: 0.4rem 0 0; font-size: 1.85rem; line-height: 1.25; font-weight: 700; }
+
+.lede { font-size: 1.25rem; line-height: 1.4; }
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  align-items: start;
+}
+
+.pair h2 { margin: 0 0 0.4rem; font-size: 1.05rem; }
+
+.fact, .account {
+  margin: 0 0 0.5rem;
+  padding: 0.7rem 0.75rem;
+  border-radius: 0.4rem;
+  background: var(--paper);
+  font-size: 1.35rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.fact.diff, .account.diff { background: #f6e4e4; color: var(--high); }
+
+.fact mark, .account mark {
+  background: #f6e4e4;
+  color: var(--high);
+  font-weight: 700;
+  padding: 0 0.12rem;
+  border-radius: 0.2rem;
+}
+
+@media (max-width: 40rem) {
+  .pair { grid-template-columns: 1fr; }
+}
+
+.step {
+  display: inline-block;
+  margin: 1.4rem 0 0;
+  min-width: 1.8rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.actions { display: flex; flex-direction: column; align-items: stretch; gap: 0.6rem; margin-top: 0.4rem; }
+
+button.go {
+  padding: 1rem 1.2rem;
+  font-size: 1.25rem;
+}
+
+.now {
+  margin: 0 0 1.2rem;
+  padding: 0.9rem 1rem;
+  background: var(--paper);
+  border-radius: 0.4rem;
+  font-size: 1.2rem;
+}
+
+#signals, #steps { padding-left: 1.3rem; }
+
+#steps a { color: var(--high); }
+
+.more { margin: 1rem 0 2rem; }
+
+.more summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 0.7rem 0;
+}
+
+.assistant.more { border-top: 1px solid var(--line); padding-top: 0.4rem; }
 
 label { display: block; margin: 1.25rem 0 0.4rem; font-weight: 700; }
 
@@ -50,8 +127,6 @@ input, textarea {
 }
 
 textarea { resize: vertical; min-height: 14rem; }
-
-.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
 
 button {
   cursor: pointer;
@@ -67,11 +142,13 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   outline-offset: 2px;
 }
 
-#example, #clear {
+#share, #example, #clear {
   background: transparent;
   color: var(--ink);
   border: 1px solid var(--ink);
 }
+
+#share { margin: 0 0 1rem; }
 
 .note { min-height: 1.5rem; }
 
@@ -85,12 +162,12 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 
 .floor-label { margin: 0; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8rem; }
 
-.floor { margin: 0.2rem 0 1rem; font-size: 3rem; line-height: 1; }
+.floor { margin: 0.2rem 0 1rem; font-size: 2.6rem; line-height: 1.1; }
 
 .floor.high { color: var(--high); }
 .floor.medium { color: var(--medium); }
 .floor.low { color: var(--low); }
-.floor.none { color: var(--none); }
+.floor.none { color: var(--medium); }
 
 #signals, #steps { padding-left: 1.2rem; }
 

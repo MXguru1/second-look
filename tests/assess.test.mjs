@@ -154,3 +154,14 @@ test("no step says a message is safe or guaranteed", () => {
     }
   }
 });
+
+test("the reasons and the phone script are in plain words", () => {
+  const result = assess(EMAIL, { knownGoodDomains: ["harbourtimber.com.au"] });
+  assert.equal(result.ok, true);
+  if (!result.ok) return;
+  const joined = result.signals.map((signal) => signal.detail).join(" ");
+  assert.equal(joined.includes("Punycode"), false);
+  assert.equal(joined.includes("Payment words"), false);
+  assert.ok(result.signals.some((signal) => signal.detail.includes("different bank account")));
+  assert.ok(result.steps.some((step) => step.includes("Did you actually send this?")));
+});
