@@ -18,14 +18,19 @@ The company line is "built by Sovereign Hive Pty Ltd (pre-launch)". No price, no
 - A two-minute shot list in `docs/DEMO_SCRIPT.md`.
 - Tests: `python3 launcher.py test`.
 
+## What is already up
+
+- Desk: https://sovereign-second-look.netlify.app/
+- Shop: https://harbour-hardware-shop.netlify.app/
+- Each `agent-manifest.json` answers with `Access-Control-Allow-Origin: *`.
+- The shop's network names `https://sovereign-second-look.netlify.app/second_look`.
+
 ## What is still yours
 
-1. Read the desk once at `http://127.0.0.1:8080/` with `python3 launcher.py dev`. Press **Show me an example**, read the website line, press **Look at these two**.
-2. Say whether this tree should be committed and pushed. GitHub is behind this tree until you say to push.
-3. Name two HTTPS hosts. Then run `node scripts/set_hosts.mjs` with those origins, add `--write` when the list looks right, then `python3 launcher.py build`. Reword the shop sentence that `set_hosts.mjs` prints as "by hand". The steps are in `docs/HTTPS.md`. This repo does not upload.
-4. Record the video from `docs/DEMO_SCRIPT.md` in your own voice. Under two minutes. No music. No Gmail, Outlook, or a real bank on screen. Use the made-up Harbour Timber bill.
-5. Paste the Devpost answers yourself. A draft is below. Change it if a click does not match what you just saw.
-6. After it is up, both sites stay available through at least 19 January 2027. The deadline named in the challenge is Tuesday 12 January 2027, 02:00 Brisbane.
+1. Open the desk, press **Show me an example**, read the website line, press **Look at these two**.
+2. Record the video from `docs/DEMO_SCRIPT.md` in your own voice. Under two minutes. No music. No Gmail, Outlook, or a real bank on screen. Use the made-up Harbour Timber bill. The public addresses above are the ones to record.
+3. Paste the Devpost draft below yourself. Nothing in this file submits it.
+4. Keep both sites up through at least 19 January 2027. The deadline named in the challenge is Tuesday 12 January 2027, 02:00 Brisbane.
 
 ## Devpost draft
 
@@ -39,6 +44,6 @@ The same rules are published as an agent network. A second site, a made-up shop,
 
 **Built with.** The desk and the shop are static sites. The agent runtime is the published reference from the Worldwide Agentic Web profile. Scoring is this project's own rules.
 
-**Try it.** Scoring needs no key. Open the desk, press "Show me an example", then "Look at these two". The helper at the bottom is optional. For the agent checks, open the shop on a different host name and ask it whether to change the supplier bank details. The card appears before anything is sent.
+**Try it.** Scoring needs no key. Open https://sovereign-second-look.netlify.app/ , press "Show me an example", then "Look at these two". The helper at the bottom is optional. For the agent checks, open https://harbour-hardware-shop.netlify.app/ and ask it whether to change the supplier bank details. The card appears before anything is sent.
 
 **Limits.** No warning is a guarantee. "Nothing obvious stood out" is not permission to pay. The page cannot see your email, and it does not decide that a business is real. Phone the organisation on a number you already had.

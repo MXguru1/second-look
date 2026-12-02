@@ -2,7 +2,7 @@
 
 The specification is MVP Profile 0.3 at `90d561d`. Its section 6 lists seven interoperability checks, and that text is the same at the challenge pin `fd872b9`. This page says where each check lives in this repo and how to see it.
 
-The addresses are the local ones from `python3 launcher.py serve2`: the desk at `http://127.0.0.1:8080/` and the shop at `http://localhost:8081/`. The log is the runtime's own: press **⚙ Developer** in the assistant to open it, and click a row to see its details.
+The public addresses are the desk at `https://sovereign-second-look.netlify.app/` and the shop at `https://harbour-hardware-shop.netlify.app/`. The log is the runtime's own: press **⚙ Developer** in the assistant to open it, and click a row to see its details.
 
 | # | The check | Where it is | How to see it |
 |---|---|---|---|
@@ -16,7 +16,7 @@ The addresses are the local ones from `python3 launcher.py serve2`: the desk at 
 
 ## Limits
 
-- Hosting is not done. Check 1 is met on loopback until both sites are on HTTPS under two host names.
+- Both sites are on HTTPS under two host names. Check 1 can be read at the public desk's `agent-manifest.json` and `second_look.network.json`.
 - A hosted page can reach a visitor's local model only when the visitor's browser and model server both allow that page. Otherwise the visitor uses their own key in AI model settings.
 - The form on the desk needs no model and no key. The seven checks above are about the assistant and the network, not about that form.
 - The desk says the check does not send the message. Opening the helper does send the chat to the model in its settings. Those are different, and the helper stays closed until the visitor opens it.

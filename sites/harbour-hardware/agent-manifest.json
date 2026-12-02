@@ -23,7 +23,7 @@
     "byok_router": "http://127.0.0.1:11434/v1"
   },
   "allowed_peers": [
-    "http://127.0.0.1:8080"
+    "https://sovereign-second-look.netlify.app"
   ],
   "peer_policy": {
     "mode": "closed",

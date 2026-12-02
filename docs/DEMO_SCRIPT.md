@@ -4,7 +4,7 @@ Under two minutes. Six shots, in this order. Say each point in your own words: t
 
 ## Before recording
 
-- Run `python3 launcher.py serve2`. Open the desk at `http://127.0.0.1:8080/` and the shop at `http://localhost:8081/`. Use those two host names, not one.
+- Open the desk at `https://sovereign-second-look.netlify.app/` and the shop at `https://harbour-hardware-shop.netlify.app/`.
 - Have the local model running at `http://127.0.0.1:11434/v1` with `qwen2.5:7b`. On each site, open AI model settings, type `local` as the key, and save.
 - Rehearse shots 3 to 5 once with the model running. A small model may word the partner request differently from the page. The page then refuses it and sends nothing. If that happens on camera, show it and ask again: it is the check working.
 - Cut the waits while the model answers. Do not cut inside a shot in a way that hides a click.

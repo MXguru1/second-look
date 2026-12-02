@@ -4,7 +4,7 @@
 import { publicSupplier } from "../shop-data.js";
 
 class BridgeActions {
-  static CALLERS = ["http://127.0.0.1:8080", "http://localhost:8080"];
+  static CALLERS = ["https://sovereign-second-look.netlify.app"];
 
   /**
    * @param {{ register: (definition: object) => void }} actions

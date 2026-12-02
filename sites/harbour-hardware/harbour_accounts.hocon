@@ -22,7 +22,7 @@
     },
 
     "link_labels": {
-        "http://127.0.0.1:8080/second_look": "Second Look"
+        "https://sovereign-second-look.netlify.app/second_look": "Second Look"
     },
 
     "commondefs": {
@@ -93,7 +93,7 @@ How to work:
 {cruse_rules}
 """,
             "tools": [
-                "http://127.0.0.1:8080/second_look"
+                "https://sovereign-second-look.netlify.app/second_look"
             ]
         }
     ]

@@ -1,7 +1,7 @@
 // Opens the desk with the highlighted text in the address fragment.
 // The fragment is not sent to the server. Replace the origin when the desk is hosted.
 
-const DESK_ORIGIN = "http://127.0.0.1:8080/";
+const DESK_ORIGIN = "https://sovereign-second-look.netlify.app/";
 const MAX_CHARS = 20000;
 
 chrome.runtime.onInstalled.addListener(() => {

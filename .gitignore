@@ -6,5 +6,6 @@ ipcheck.denylist
 vault/
 node_modules/
 dist/
+.netlify/
 sites/second-look/signals/
 sites/harbour-hardware/signals/

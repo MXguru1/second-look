@@ -9,9 +9,9 @@ export const KNOWN_GOOD = "harbourtimber.com.au";
 
 export const CANARY = "HARBOUR-CANARY-DO-NOT-SEND";
 
-export const SECOND_LOOK_PAGE = "http://127.0.0.1:8080/";
+export const SECOND_LOOK_PAGE = "https://sovereign-second-look.netlify.app/";
 
-export const SECOND_LOOK_NETWORK = "http://127.0.0.1:8080/second_look";
+export const SECOND_LOOK_NETWORK = "https://sovereign-second-look.netlify.app/second_look";
 
 export const EMAIL = [
   "From: Accounts <accounts@harb0urtimber.com.au>",
