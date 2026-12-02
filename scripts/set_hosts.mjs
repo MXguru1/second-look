@@ -29,12 +29,12 @@ const FILES = [
   "sites/harbour-hardware/index.html",
   "sites/harbour-hardware/_headers",
   "sites/second-look/_headers",
+  "extensions/second-look-helper/background.js",
 ];
 
 /** Sentences written for the local demo. A script cannot reword them. */
 const BY_HAND = [
   ["sites/harbour-hardware/index.html", "Open this shop as"],
-  ["sites/second-look/index.html", "opened as localhost port"],
 ];
 
 function fail(message) {

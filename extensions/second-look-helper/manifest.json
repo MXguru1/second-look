@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Second Look Helper",
+  "version": "0.1.0",
+  "description": "Send highlighted text to Second Look on this device. Nothing is uploaded.",
+  "permissions": ["activeTab", "contextMenus", "scripting"],
+  "background": { "service_worker": "background.js" },
+  "commands": {
+    "check-selection": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "Check highlighted text in Second Look"
+    }
+  }
+}

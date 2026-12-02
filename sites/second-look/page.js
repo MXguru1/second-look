@@ -1,4 +1,5 @@
-import { assess } from "./signals/assess.js";
+import { assess, MAX_CHARS } from "./signals/assess.js";
+import { parseEml } from "./signals/eml.js";
 import { highlightSegments } from "./signals/highlight.js";
 import { extractHosts } from "./signals/urls.js";
 
@@ -8,7 +9,6 @@ const EXAMPLE_TRUSTED = [
   "Pay at harbourtimber.com.au",
   "BSB 062-000 Account 12345678",
 ].join("\n");
-const EXAMPLE_DOMAIN = "harbourtimber.com.au";
 const EXAMPLE_MESSAGE = [
   "From: Accounts <accounts@harb0urtimber.com.au>",
   "Subject: Urgent: bank details have changed",
@@ -248,10 +248,55 @@ function showComparison(trustedText, suspectText, trustedHosts, suspectHosts) {
   lastShare = bits.join(" ");
 }
 
-function rememberTrusted() {
+const knownAsk = document.querySelector("#known-ask");
+let referenceTouched = false;
+
+function showReference() {
   const hosts = hostsOf(trusted.value);
-  known.value = hosts[0] || "";
-  return hosts;
+  if (!referenceTouched) known.value = hosts[0] || "";
+  if (trusted.dataset.cut === "1") {
+    knownAsk.textContent = "Only part of the old bill is in the box. The website above may be missing. Clear the box and copy a shorter bill that shows their website.";
+    return;
+  }
+  if (!known.value.trim()) {
+    knownAsk.textContent = referenceTouched
+      ? "That line is empty, so no website will be compared. Type the business website if you know it."
+      : "No website in the old bill yet. The check can still run. It will not compare a website.";
+    return;
+  }
+  if (hosts.length > 1 && !referenceTouched) {
+    knownAsk.textContent = "This old bill has more than one website. The line above is the one we will use. Change it if that is the wrong business.";
+    return;
+  }
+  knownAsk.textContent = "Is this the business you have been paying? If it is not, change the line above.";
+}
+
+function confirmedHosts() {
+  const value = known.value.trim();
+  return value ? [value] : [];
+}
+
+function cutReason() {
+  if (message.dataset.cut === "1") {
+    return "Only part of the new message is in the box. It was too long, so nothing was scored. Clear the box and copy a shorter part: who sent it, and the lines that ask you to pay.";
+  }
+  if (trusted.dataset.cut === "1") {
+    return "Only part of the old bill is in the box. Nothing was scored, because the website we compare with may be missing. Clear that box and copy a shorter bill.";
+  }
+  return "";
+}
+
+function placeIn(box, raw, forceCut) {
+  const text = String(raw || "").replace(/^\uFEFF/, "");
+  const cut = forceCut || text.length > MAX_CHARS;
+  box.value = cut ? text.slice(0, MAX_CHARS) : text;
+  if (cut) box.dataset.cut = "1";
+  else delete box.dataset.cut;
+  if (box === trusted) {
+    referenceTouched = false;
+    showReference();
+  }
+  return cut ? "cut" : (text.trim() ? "ok" : "empty");
 }
 
 function show(verdict, source, trustedText, trustedHosts) {
@@ -328,8 +373,15 @@ function show(verdict, source, trustedText, trustedHosts) {
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
+  const blocked = cutReason();
+  if (blocked) {
+    result.hidden = true;
+    status.textContent = blocked;
+    return;
+  }
   try {
-    const trustedHosts = rememberTrusted();
+    const trustedHosts = confirmedHosts();
+    known.value = trustedHosts[0] || "";
     show(assess(message.value, { knownGoodDomains: trustedHosts }), message.value, trusted.value, trustedHosts);
   } catch (err) {
     result.hidden = true;
@@ -340,10 +392,13 @@ form.addEventListener("submit", (event) => {
 });
 
 document.querySelector("#example").addEventListener("click", () => {
+  delete trusted.dataset.cut;
+  delete message.dataset.cut;
+  referenceTouched = false;
   trusted.value = EXAMPLE_TRUSTED;
-  known.value = EXAMPLE_DOMAIN;
   message.value = EXAMPLE_MESSAGE;
-  status.textContent = "This example is made up. Press Look at these two.";
+  showReference();
+  status.textContent = "This example is made up. Read the website above, then press Look at these two.";
   result.hidden = true;
   message.focus();
 });
@@ -361,7 +416,197 @@ document.querySelector("#share").addEventListener("click", async () => {
 
 document.querySelector("#clear").addEventListener("click", () => {
   form.reset();
+  delete trusted.dataset.cut;
+  delete message.dataset.cut;
+  referenceTouched = false;
+  showReference();
   result.hidden = true;
-  status.textContent = "Cleared. Paste an old bill on the left and the new message on the right.";
+  status.textContent = "Cleared. The boxes are empty. Start again with the steps at the top.";
   trusted.focus();
 });
+
+function loadMessageIntoBox(text, sourceLabel) {
+  const placed = placeIn(message, text, false);
+  if (placed === "empty") {
+    status.textContent = "There were no words to put in the box. Shade the email, choose Copy, then come back.";
+    return;
+  }
+  if (placed === "cut") {
+    status.textContent = cutReason();
+    message.focus();
+    return;
+  }
+  if (trusted.value.trim() === "") {
+    status.textContent = `${sourceLabel} If you have an old bill, put it on the left.`;
+    trusted.focus();
+  } else {
+    status.textContent = sourceLabel;
+    message.focus();
+  }
+}
+
+async function pasteInto(box, intoMessage) {
+  if (!navigator.clipboard || typeof navigator.clipboard.readText !== "function") {
+    status.textContent = "The button could not get the words. Click inside the box, right-click, and choose Paste.";
+    box.focus();
+    return;
+  }
+  try {
+    const clip = await navigator.clipboard.readText();
+    if (intoMessage) loadMessageIntoBox(clip, "The new message is in the box on the right.");
+    else if (!clip.trim()) status.textContent = "Nothing is copied yet. Shade the words in the email, choose Copy, then press the button again.";
+    else {
+      const placed = placeIn(trusted, clip, false);
+      status.textContent = placed === "cut"
+        ? cutReason()
+        : "The old bill is in the box on the left. Read the website above before you look.";
+    }
+  } catch (err) {
+    status.textContent = "The button was blocked. Click inside the box, right-click, and choose Paste.";
+    console.error("clipboard read refused", err instanceof Error ? err.message : "unknown error");
+    box.focus();
+  }
+}
+
+async function loadEmailFile(file, intoMessage) {
+  let raw = "";
+  try {
+    raw = await file.text();
+  } catch (err) {
+    status.textContent = "That file could not be read.";
+    console.error("file read failed", err instanceof Error ? err.message : "unknown error");
+    return;
+  }
+  const emailFile = file.name.toLowerCase().endsWith(".eml") || file.type === "message/rfc822";
+  if (emailFile) {
+    const parsed = parseEml(raw);
+    if (!parsed.ok) {
+      status.textContent = parsed.reason;
+      return;
+    }
+    const label = parsed.truncated
+      ? "Only part of that email is in the box. It was too long, so nothing will be scored. Clear the box and copy a shorter part."
+      : "Loaded from email file, including the From line.";
+    const box = intoMessage ? message : trusted;
+    placeIn(box, parsed.text, parsed.truncated);
+    status.textContent = label;
+    if (!parsed.truncated && box === trusted) status.textContent = `${label} Read the website above before you look.`;
+    return;
+  }
+  if (intoMessage) loadMessageIntoBox(raw, "Loaded from file.");
+  else {
+    const placed = placeIn(trusted, raw, false);
+    status.textContent = placed === "cut"
+      ? cutReason()
+      : "Loaded from file. Read the website above before you look.";
+  }
+}
+
+function bindFile(buttonId, inputId, intoMessage) {
+  const input = document.querySelector(inputId);
+  document.querySelector(buttonId).addEventListener("click", () => input.click());
+  input.addEventListener("change", () => {
+    const file = input.files && input.files[0];
+    input.value = "";
+    if (file) loadEmailFile(file, intoMessage);
+  });
+}
+
+function watchDrop(box, intoMessage) {
+  box.addEventListener("dragover", (event) => {
+    event.preventDefault();
+  });
+  box.addEventListener("drop", (event) => {
+    event.preventDefault();
+    const file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+    if (file) {
+      loadEmailFile(file, intoMessage);
+      return;
+    }
+    const text = (event.dataTransfer && event.dataTransfer.getData("text/plain")) || "";
+    if (intoMessage) loadMessageIntoBox(text, "Loaded the dropped text.");
+    else if (text.trim()) {
+      const placed = placeIn(trusted, text, false);
+      status.textContent = placed === "cut" ? cutReason() : "Loaded the dropped text. Read the website above before you look.";
+    }
+  });
+}
+
+document.querySelector("#paste-trusted").addEventListener("click", () => pasteInto(trusted, false));
+document.querySelector("#paste-message").addEventListener("click", () => pasteInto(message, true));
+bindFile("#file-trusted", "#pick-trusted", false);
+bindFile("#file-message", "#pick-message", true);
+watchDrop(trusted, false);
+watchDrop(message, true);
+
+trusted.addEventListener("input", () => {
+  if (trusted.value.trim() === "") delete trusted.dataset.cut;
+  referenceTouched = false;
+  showReference();
+});
+
+known.addEventListener("input", () => {
+  referenceTouched = true;
+  showReference();
+});
+
+message.addEventListener("input", () => {
+  if (message.value.trim() === "") delete message.dataset.cut;
+});
+
+document.querySelector("#demo-pause").addEventListener("click", () => {
+  const paused = document.body.classList.toggle("demo-paused");
+  document.querySelector("#demo-pause").textContent = paused ? "Play the moving picture" : "Stop the moving picture";
+});
+
+window.addEventListener("paste", (event) => {
+  const tag = document.activeElement && document.activeElement.tagName;
+  if (tag === "TEXTAREA" || tag === "INPUT") return;
+  const text = (event.clipboardData && event.clipboardData.getData("text/plain")) || "";
+  if (!text.trim()) return;
+  event.preventDefault();
+  loadMessageIntoBox(text, "Pasted into the new message.");
+});
+
+async function absorbIncoming() {
+  const hash = location.hash || "";
+  if (hash.startsWith("#msg=")) {
+    let text = "";
+    try {
+      text = decodeURIComponent(hash.slice(5));
+    } catch (err) {
+      status.textContent = "That link could not be read. Copy the message instead.";
+      console.error("hash decode failed", err instanceof Error ? err.message : "unknown error");
+    }
+    history.replaceState(null, "", location.pathname + location.search);
+    if (text.trim()) loadMessageIntoBox(text, "Loaded from the Second Look browser button.");
+    return;
+  }
+  if (hash !== "#shared") return;
+  history.replaceState(null, "", location.pathname + location.search);
+  const worker = navigator.serviceWorker && navigator.serviceWorker.controller;
+  if (!worker) {
+    status.textContent = "The shared message was not waiting. Paste it instead.";
+    return;
+  }
+  const shared = await new Promise((resolve) => {
+    const channel = new MessageChannel();
+    const timer = setTimeout(() => resolve(""), 1500);
+    channel.port1.onmessage = (event) => {
+      clearTimeout(timer);
+      resolve(typeof event.data?.text === "string" ? event.data.text : "");
+    };
+    worker.postMessage({ type: "claim-share" }, [channel.port2]);
+  });
+  if (shared.trim()) loadMessageIntoBox(shared, "Loaded from Share.");
+  else status.textContent = "Nothing was shared. Paste the message instead.";
+}
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").catch((err) => {
+    console.error("service worker registration failed", err instanceof Error ? err.message : "unknown error");
+  });
+}
+absorbIncoming();
+showReference();
+

@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Second Look</title>
+  <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./assistant.css">
   <script type="module" src="./site.js"></script>
@@ -12,23 +13,109 @@
   <header class="top">
     <p class="mark">Second Look</p>
     <h1>Someone asked you for money, or for a new bank account.</h1>
-    <p class="lede">Put an old bill you trust on the left. Put the new message on the right. You can see if they match. You do not need an account, and you do not pay us.</p>
+    <p class="lede">This page cannot open your email. You bring the words here yourself. The steps are written out below. Take them one at a time.</p>
   </header>
   <main>
+    <section class="urgent">
+      <h2>If you have already sent the money</h2>
+      <p>Stop. Do not copy the email yet. Phone your bank now and ask them to stop the payment. Use the number on the back of your card, or the number in your bank's own app. Do not use a number from the message.</p>
+      <p><a href="https://www.scamwatch.gov.au/stop-check-protect/what-to-do-if-youve-been-scammed">What to do if money has already moved</a></p>
+    </section>
+    <details class="help more" open>
+      <summary>How to get the email into the box</summary>
+      <p>Copy means the words are picked up. Paste means those words are put down here. You do the first part in your email. You do the second part on this page.</p>
+      <p>Do not tap any blue word or button inside the email. Start in a blank spot, so the line that says who sent it comes too.</p>
+      <button type="button" id="demo-pause">Stop the moving picture</button>
+      <div class="help-pick">
+        <input type="radio" name="help-device" id="help-computer" checked>
+        <label for="help-computer">On a computer</label>
+        <input type="radio" name="help-device" id="help-phone">
+        <label for="help-phone">On a phone or iPad</label>
+        <div class="demo for-computer" aria-hidden="true">
+          <p class="cap cap1">Click in the empty space above From. Not on a blue word.</p>
+          <p class="cap cap2">Hold the mouse button and drag down. The words turn shaded.</p>
+          <p class="cap cap3">Right-click the shaded words. Choose Copy.</p>
+          <p class="cap cap4">Come back to this page. Press the button under the right-hand box.</p>
+          <div class="stage">
+            <div class="scene scene-mail">
+              <div class="shade"></div>
+              <div class="cursor"></div>
+              <p class="blank">Empty space. Start here.</p>
+              <p>From: Accounts <accounts@harb0urtimber.com.au></p>
+              <p>Subject: Urgent, bank details have changed</p>
+              <p>Please pay today to our new account.</p>
+              <p>Do not call the old number.</p>
+              <div class="menu"><p>Copy</p><p class="dim">Paste</p></div>
+            </div>
+            <div class="scene scene-back">
+              <p class="blank">This page. The box on the right.</p>
+              <div class="fake-box">The new message will show up here.</div>
+              <div class="fake-btn">Put the words I copied into this box</div>
+            </div>
+          </div>
+        </div>
+        <div class="demo for-phone" aria-hidden="true">
+          <p class="cap pcap1">Press and hold in a blank spot near the top.</p>
+          <p class="cap pcap2">Drag the two handles until the whole message is shaded.</p>
+          <p class="cap pcap3">Tap Copy.</p>
+          <p class="cap pcap4">Come back. Tap the button under the second box.</p>
+          <div class="stage">
+            <div class="scene scene-mail phone-mail">
+              <div class="shade"></div>
+              <div class="finger"></div>
+              <p class="blank">Blank spot. Hold here.</p>
+              <p>From: Accounts <accounts@harb0urtimber.com.au></p>
+              <p>Please pay today to our new account.</p>
+              <div class="handle handle-top"></div>
+              <div class="handle handle-bottom"></div>
+              <div class="menu phone-menu"><p>Copy</p></div>
+            </div>
+          </div>
+        </div>
+        <ol class="for-computer">
+          <li>Leave this page open. Open the email in another window.</li>
+          <li>Click once in the empty space just above the word From. Do not click a blue word.</li>
+          <li>Hold the mouse button down. Drag slowly to the bottom of the message. The words turn shaded. Let go.</li>
+          <li>Right-click the shaded words. A small list appears. Choose Copy.</li>
+          <li>Come back to this page. Press the button that says <strong>Put the words I copied into this box</strong>. Press it under the box on the right. That box is for the new message.</li>
+          <li>If the page says the button was blocked, click inside the right-hand box, right-click, and choose Paste.</li>
+          <li>Go back and do the same with an old bill you trust. Put those words in the box on the left.</li>
+          <li>Press the big button, <strong>Look at these two</strong>.</li>
+        </ol>
+        <ol class="for-phone">
+          <li>Leave this page open. Open the email or the text message.</li>
+          <li>Press your finger on a blank spot near the top and hold it there until the word turns shaded.</li>
+          <li>Two little handles appear. Drag them until the shaded part covers the whole message, including who sent it.</li>
+          <li>Tap Copy.</li>
+          <li>Come back to this page. Tap <strong>Put the words I copied into this box</strong> under the second box. That box is for the new message.</li>
+          <li>Do the same with an old bill, into the first box. Then tap <strong>Look at these two</strong>.</li>
+        </ol>
+      </div>
+    </details>
     <form id="desk" autocomplete="off">
       <div class="pair">
         <div>
-          <p class="step">1</p>
-          <label for="trusted">Paste an old bill or email you know is theirs. One you have been paying for a long time.</label>
-          <textarea id="trusted" name="trusted" rows="8" placeholder="An old invoice is best. A password does not belong here."></textarea>
+          <p class="step">Left</p>
+          <label for="trusted">This box is for an old bill you already trust. One you have been paying for a long time. After you have copied it, press the button under the box.</label>
+          <textarea id="trusted" name="trusted" rows="8" placeholder="The old bill will show up here."></textarea>
+          <button type="button" id="paste-trusted">Put the words I copied into this box</button>
+          <button type="button" id="file-trusted">I saved the email as a file instead</button>
+          <input id="pick-trusted" type="file" accept=".eml,.txt,message/rfc822,text/plain" hidden>
         </div>
         <div>
-          <p class="step">2</p>
-          <label for="message">Paste the new message beside it. Include the From line at the top if you can. Do not include a password.</label>
-          <textarea id="message" name="message" rows="8" required placeholder="The email or text that just arrived."></textarea>
+          <p class="step">Right</p>
+          <label for="message">This box is for the new message. The one that just arrived. Copy it first, in your email. Then press the button under this box. Do not type a password.</label>
+          <textarea id="message" name="message" rows="8" required placeholder="The new message will show up here."></textarea>
+          <button type="button" id="paste-message">Put the words I copied into this box</button>
+          <button type="button" id="file-message">I saved the email as a file instead</button>
+          <input id="pick-message" type="file" accept=".eml,.txt,message/rfc822,text/plain" hidden>
         </div>
       </div>
-      <input id="known" name="known" type="hidden" value="">
+      <div class="reference">
+        <label for="known">The website on the old bill. The new message is compared with this one. If it is the wrong business, change it before you look.</label>
+        <input id="known" name="known" type="text" autocomplete="off" spellcheck="false" placeholder="It appears here after the old bill is in the left box.">
+        <p id="known-ask" class="note"></p>
+      </div>
       <div class="actions">
         <button type="submit" class="go">Look at these two</button>
         <button type="button" id="example">Show me an example</button>
@@ -80,7 +167,7 @@
     </details>
   </main>
   <footer>
-    <p>This is a second opinion, not a guarantee. What you paste stays on this device. It is not sent to us.</p>
+    <p>This is a second opinion, not a guarantee. The check does not send your message anywhere. If you open the helper, that chat goes to the model in its settings, not to us.</p>
     <p>built by Sovereign Hive Pty Ltd (pre-launch). <a href="./interop.html">For reviewers</a>.</p>
   </footer>
   <script type="module" src="./page.js"></script>

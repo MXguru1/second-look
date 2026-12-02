@@ -110,6 +110,7 @@ def cmd_test() -> None:
             "node",
             "--test",
             "tests/assess.test.mjs",
+            "tests/eml.test.mjs",
             "tests/punycode.test.mjs",
             "tests/actions.test.mjs",
             "tests/harbour.test.mjs",
