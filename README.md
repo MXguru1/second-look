@@ -2,7 +2,7 @@
 
 A second opinion before you pay, or before you change a bank account you have saved. The verdict is computed in the browser from published rules. A model may explain it later. The model does not set it, and it cannot lower it.
 
-built by Sovereign Hive Pty Ltd (pre-launch)
+built by Sovereign Hive (pre-launch)
 
 ## Run
 
