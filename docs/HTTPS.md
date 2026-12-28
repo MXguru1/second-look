@@ -1,6 +1,15 @@
 # HTTPS
 
-The static files go on two HTTPS origins. Inference stays a router the browser calls. This page is the steps. Nothing here uploads.
+## Production on Netlify
+
+Both projects deploy from the `main` branch of [MXguru1/second-look](https://github.com/MXguru1/second-look). Leave the base directory empty so Netlify runs `python3 launcher.py package` at the repository root. This copies the shared signal modules into both sites.
+
+| Project | Publish directory |
+| --- | --- |
+| [Second Look](https://sovereign-second-look.netlify.app/) | `dist/second-look` |
+| [Harbour Hardware](https://harbour-hardware-shop.netlify.app/) | `dist/harbour-hardware` |
+
+After a push to `main`, check that both production deploys show the same Git commit as GitHub. If a site falls behind, check its repository link, branch, build command and publish directory before retrying the build. A manual upload can leave the project settings unchanged.
 
 ## HOCON, as this runtime reads it
 
@@ -40,7 +49,7 @@ WebGPU inference, including WebLLM, runs the model inside the page. It is not th
 
 The local path that already matches the client is Ollama on `http://127.0.0.1:11434/v1`. That uses the machine GPU through Ollama, not WebGPU. Do not add a second inference client to the vendored runtime.
 
-## Before the upload
+## Setting up other hosts
 
 1. Choose two host names. They must be different origins. `https://desk.example/` and `https://shop.example/` are the placeholders below.
 2. Replace the loopback partner with the desk's public URL. In `sites/harbour-hardware/harbour_accounts.hocon`, change the tool URL and the `link_labels` key to `https://desk.example/second_look`. In `sites/harbour-hardware/agent-manifest.json`, set `allowed_peers` to `["https://desk.example"]`. In `sites/harbour-hardware/shop-data.js`, set `SECOND_LOOK_PAGE` and `SECOND_LOOK_NETWORK` to the same public values. In `sites/harbour-hardware/bridge/bridge-actions.js`, set `CALLERS` to the origins that may read the shop. The desk does not call the shop, so that list can stay empty until a caller exists.
