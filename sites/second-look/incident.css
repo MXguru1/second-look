@@ -1,0 +1,30 @@
+[hidden] { display: none !important }
+header { gap: .8rem }
+header a:last-child { font: 600 1rem system-ui,sans-serif }
+form, #balance, pre { padding: 1.1rem; background: #fff; border-radius: .85rem }
+form h2 { margin: 0 0 1rem }
+label { display: block; margin: .5rem 0; min-width: 0 }
+input:not([type=checkbox]),select,textarea { display: block; margin-top: .3rem; padding: .65rem; width: 100%; min-width: 0; height: auto; border: 1px solid #667e76; background: #fff; color: inherit; font: 1rem system-ui; border-radius: .5rem }
+.pair { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(16rem,100%),1fr)); gap: .7rem; align-items: center }
+button { margin: .3rem .3rem .3rem 0; font-size: 1rem }
+button:disabled { opacity: .5; cursor: default }
+#clear, #cancel, li button { background: #e1ebe4; color: #173f38 }
+#clear, li button:last-child { color: #872f22 }
+.tick { display: flex; min-height: 44px }
+#balance,pre,li p { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit }
+li p { margin: .2rem 0 }
+#balance { background: #dcece4; font-variant-numeric: tabular-nums }
+#status { font-weight: 600 }
+@media print {
+  header, main > :not(#workspace), #workspace > :not(#review), #review > :not(#preview), #preview { display: none !important }
+  body.print-ready #preview { display: block !important; color: black; padding: 0 }
+  body { width: 100%; background: white }
+}
+#file-actions { margin: 1rem 0 }
+#file-actions button:disabled { cursor: default }
+#file-cancel { background: #e1ebe4; color: #173f38 }
+#file-dialog { width: min(32rem,95%); padding: 0; border: none; border-radius: .9rem; color: #163832 }
+#file-dialog::backdrop { background: #09241ec2 }
+#file-dialog input[type=file] { font-size: .95rem }
+#file-error { color: #872f22 }
+@media print { #file-dialog, #file-dialog::backdrop { display: none !important } }

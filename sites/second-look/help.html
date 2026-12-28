@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>Help without a message · Second Look</title>
+  <link rel="stylesheet" href="./recovery.css">
+  <link rel="stylesheet" href="./message.css">
+  <script type="module" src="./clarification-page.js"></script>
+</head>
+<body>
+  <header><a href="./">◉ Second Look</a><a href="./recovery.html">Recovery steps</a></header>
+  <main>
+    <h1>Get help without a message</h1>
+    <p>You don’t have to tell the whole story. No names or account details needed. Your choices clear when you leave.</p>
+    <aside>
+      <strong>In immediate danger?</strong> In Australia call <a href="tel:000">000</a> now. Elsewhere, call local emergency services.
+      <p>Already paid or shared bank details? Call your bank now using the number on your card. If someone controls your device, use another trusted device. <a href="./recovery.html">Get recovery steps</a></p>
+    </aside>
+    <p><a href="./on-my-own.html" target="_blank" rel="noopener noreferrer">I have no one to ask (new tab) ↗</a></p>
+    <div id="clarification" data-standalone hidden>
+      <button type="button" id="general-now" aria-controls="answer-results">Skip to general steps</button>
+      <details id="optional-questions" open>
+        <summary><b>What’s happening?</b> <span>Start with 2 optional questions. Stop at any time.</span></summary>
+        <div id="answer-fields">
+          <div id="starting-questions"></div>
+          <details id="contact-questions" class="follow-up">
+            <summary>Check who contacted me <span></span></summary>
+          </details>
+          <details id="pressure-questions" class="follow-up">
+            <summary>Is someone rushing you or asking for secrecy? <span></span></summary>
+          </details>
+        </div>
+        <div class="notice" id="shared-help" role="status" hidden>
+          <p></p>
+          <a href="./recovery.html">Get recovery steps now</a>
+        </div>
+        <p id="answer-count" role="status"></p>
+        <button type="button" id="show-steps" aria-controls="answer-results">Show general steps</button>
+      </details>
+      <div id="answer-results" hidden>
+        <h2 id="answer-title" tabindex="-1" aria-describedby="answer-emergency">Based on your answers</h2>
+        <p id="answer-emergency">In immediate danger? Call <a href="tel:000">000</a> in Australia or your local emergency number now.</p>
+        <p id="answer-context"></p>
+        <div id="general-steps" hidden>
+          <p><strong>Pause payments and approvals.</strong> Keep codes and passwords private. If you already paid or shared bank details, call your bank now using the number on your card.</p>
+          <p><strong>Check separately.</strong> Use an official app or a number you already trust. Avoid links and phone numbers in the message.</p>
+          <p><strong>Get support.</strong> If it’s safe, talk to someone you choose. You can leave the details out.</p>
+          <a href="./recovery.html">Get recovery steps if you may have shared something</a>
+        </div>
+        <ol></ol>
+        <p id="possible-recovery" hidden>If you might have sent money, shared details or allowed device access, <a href="./recovery.html">check the recovery steps</a>.</p>
+      </div>
+      <button type="button" id="edit-answers" aria-controls="optional-questions">Review answers</button>
+      <button type="button" id="clear-answers" hidden>Clear answers</button>
+    </div>
+    <noscript>Optional questions need JavaScript. You can still use the guidance on the <a href="./">homepage</a>.</noscript>
+    <h2>Want a second opinion?</h2>
+    <p>Before sending money or sharing details, check the request using a number you already trust. If it’s safe, talk it through with someone you choose.</p>
+    <p><a href="./message.html#circle">Ask someone I trust</a> · <a href="./">Other ways to get help</a></p>
+    <footer>Built by Sovereign Hive Security</footer>
+  </main>
+</body>
+</html>

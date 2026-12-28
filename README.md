@@ -2,7 +2,17 @@
 
 A second opinion before you pay, or before you change a bank account you have saved. The verdict is computed in the browser from published rules. A model may explain it later. The model does not set it, and it cannot lower it.
 
-built by Sovereign Hive Security (pre-launch)
+Built by Sovereign Hive Security
+
+## Start with Second Look
+
+[Open Second Look](https://sovereign-second-look.netlify.app/) or go straight to the help you need.
+
+- [It's happening right now](https://sovereign-second-look.netlify.app/now) gives immediate steps during a call or chat.
+- [I don't know what to do](https://sovereign-second-look.netlify.app/guided) asks one optional question at a time. You can skip straight to the steps.
+- [I have no one to ask](https://sovereign-second-look.netlify.app/on-my-own) explains how to check independently and where to find professional support.
+- [Check a message](https://sovereign-second-look.netlify.app/message) or [check a conversation](https://sovereign-second-look.netlify.app/message?view=conversation) for signs of pressure. You can also [get help without pasting anything](https://sovereign-second-look.netlify.app/help).
+- [Recovery steps](https://sovereign-second-look.netlify.app/recovery) help after a payment or disclosure. [My incident](https://sovereign-second-look.netlify.app/incident) lets you organise details and choose whether to save an encrypted file. See [how the workspace handles your information](docs/INCIDENT_WORKSPACE.md).
 
 ## Run
 
@@ -16,7 +26,7 @@ python3 launcher.py shop
 
 `dev` serves the desk at http://127.0.0.1:8080/ . `shop` serves Harbour Hardware at http://localhost:8081/ . `serve2` starts both. Open them under those two host names so the key cookie does not cross.
 
-On the desk, put an old bill on the left and the new message on the right, then press **Look at these two**. The page shows the website it took from the old bill and waits for you to correct it. Scoring needs no account and no key. A message over 20,000 characters is not scored. If the money has already gone, the first line on the page says to phone the bank.
+To compare bills, open the desk and put an old bill on the left and the new message on the right, then press **Look at these two**. The page shows the website it took from the old bill and waits for you to correct it. Scoring needs no account and no key. A message over 20,000 characters is not scored. If the money has already gone, the first line on the page says to phone the bank.
 
 The public desk is https://sovereign-second-look.netlify.app/ . The public shop is https://harbour-hardware-shop.netlify.app/ . They are different hosts, so the key cookie does not cross. The shop calls `https://sovereign-second-look.netlify.app/second_look` only after the consent card, and only with the fixed short email on the page. The shop scores that email itself against `harbourtimber.com.au`. The saved bank record changes only if that local score is not high.
 

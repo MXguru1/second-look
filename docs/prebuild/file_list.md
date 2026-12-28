@@ -21,7 +21,7 @@ Two sites, one repo, so one review and one CI. Two Cloudflare Pages projects pub
 
 | File | Kind | Purpose |
 |---|---|---|
-| `README.md` | Hand | What it is, how to run `launcher.py`, both network URLs, spec hashes (`fd872b9221ae` for the pinned 0.2 text, `90d561d` for the build), licence, IP note, "built by Sovereign Hive Security (pre-launch)", no pricing language. |
+| `README.md` | Hand | What it is, how to run `launcher.py`, both network URLs, spec hashes (`fd872b9221ae` for the pinned 0.2 text, `90d561d` for the build), licence, IP note, "Built by Sovereign Hive Security", no pricing language. |
 | `LICENSE` | Hand | Apache-2.0. |
 | `NOTICE` | Hand | Runtime from agentic-web `90d561d` / nsdeploy `53a787c`, Apache-2.0. Unicode confusables derivative, Unicode licence. |
 | `launcher.py` | Hand | The only operational entry point. Subcommands below. |

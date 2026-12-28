@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Get help now · Second Look</title>
+  <link rel="stylesheet" href="./recovery.css">
+  <script type="module" src="./recovery.js"></script>
+</head>
+<body>
+  <header><a href="./">◉ Second Look</a><span>Australia</span></header>
+  <main>
+    <h1>Take a moment. You can still act.</h1>
+    <aside>
+      <strong>In immediate danger? Call <a href="tel:000">000</a> in Australia or your local emergency number now.</strong>
+      <p>If you’re on a suspicious call, hang up if it’s safe. Stop sharing your screen. If someone can control your device, disconnect it from the internet and use another trusted device.</p>
+      <p><strong>Paid or shared bank details, a bank password or a banking code?</strong> Call your bank now using the number on your card. Ask them to stop the payment and secure your accounts.</p>
+    </aside>
+    <form id="risks" autocomplete="off" hidden>
+      <fieldset>
+        <legend>What happened?</legend>
+        <p>Choose all that apply. No names, messages or codes needed.</p>
+        <div>
+          <label><input type="checkbox" value="paid"> I paid or shared bank details or a bank code</label>
+          <label><input type="checkbox" value="login"> I shared a password or code</label>
+          <label><input type="checkbox" value="device"> I gave someone device access</label>
+          <label><input type="checkbox" value="identity"> I shared ID or personal details</label>
+        </div>
+      </fieldset>
+      <button type="button" id="jump">See my steps ↓</button>
+      <button type="button" id="restart">Start over</button>
+      <small>Choices stay on this page. Changing them resets your checklist.</small>
+    </form>
+    <h2 id="plan" tabindex="-1">Steps to take where relevant</h2>
+    <output id="count" aria-live="polite"></output>
+    <ol id="steps">
+      <li id="isolate"><label><input type="checkbox"> Disconnect the affected device</label>
+        Turn off Wi-Fi and mobile data, or unplug the network cable. Use a different trusted device for calls, banking and account recovery.</li>
+      <li id="bank"><label><input type="checkbox"> Speak to your bank</label>
+        Call the number on your card. Tell them what you shared and when. You can read this aloud.
+        <blockquote>“I think I’ve been targeted by a scam. Can you secure my accounts, check for unusual activity and try to stop or recall any affected payments?”</blockquote>
+        Write down the case number. If you paid through another service, contact that provider directly too.</li>
+      <li id="verify"><label><input type="checkbox"> Check the request independently</label>
+        Pause before paying or replying. Call the person or business using a number you already trust. Ask them to confirm the request. Avoid links and numbers in the message.</li>
+      <li id="accounts"><label><input type="checkbox"> Secure exposed accounts</label>
+        For a banking password or code, call your bank first. On a trusted device, open the provider’s official app or site yourself. Start with affected email accounts. Change exposed and reused passwords, sign out other sessions, review recovery details and enable multi-factor authentication. If locked out, contact the provider directly.</li>
+      <li id="identity"><label><input type="checkbox"> Get identity support</label>
+        Call IDCARE on <a href="tel:1800595160">1800 595 160</a> for a recovery plan. Contact the issuer of any exposed document to ask about replacement.</li>
+      <li id="repair"><label><input type="checkbox"> Get the device checked</label>
+        Keep it offline until a trusted technician has checked it and removed unwanted remote access software. Choose someone independently.</li>
+      <li id="report"><label><input type="checkbox"> Keep evidence and report</label>
+        Keep messages, receipts and times somewhere safe. Report scams to <a href="https://www.scamwatch.gov.au/report-a-scam">Scamwatch</a> and cybercrime to <a href="https://www.cyber.gov.au/report-and-recover/report">ReportCyber</a>. Beware of anyone asking for an upfront fee to recover money.</li>
+    </ol>
+    <p><a href="./on-my-own.html" target="_blank" rel="noopener noreferrer">I have no one to ask (new tab) ↗</a> Find professional support without losing your checklist.</p>
+    <p><a href="./incident.html" target="_blank" rel="noopener">Organise my incident in a new tab ↗</a> Your checklist stays here.</p>
+    <footer>Helping someone else? Sit with them while they call. Let them keep control of their device and passwords. <a href="https://www.scamwatch.gov.au/stop-check-protect">Read Scamwatch guidance</a>.<p>Built by Sovereign Hive Security.</p></footer>
+  </main>
+</body>
+</html>

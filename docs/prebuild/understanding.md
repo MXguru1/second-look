@@ -286,7 +286,7 @@ Consent, the key check and the canary are also in the Harbour happy path: "updat
 1. Approve the three corrections in §6.2, §6.3 and §6.4 (bridge reads, local recompute, two agents)?
 2. Approve Cloudflare Pages free tier, two projects, no custom domain, no publisher-funded model?
 3. Send the spec-version clarification to support@devpost.com after you say "fire it", or skip it? Recommended: send it. It is one short email, and the rules require ambiguities to be raised in writing.
-4. Entrant on Devpost: you personally, or Sovereign Hive Security? The build does not depend on this. The README's "built by" line does. Proposed line: "built by Sovereign Hive Security (pre-launch)".
+4. Entrant on Devpost: you personally, or Sovereign Hive Security? The build does not depend on this. The README's "built by" line does. Proposed line: "Built by Sovereign Hive Security".
 5. Confirm the known-good domain on the person-mode page is typed by the visitor each time (nothing stored), and Harbour's known-good supplier domain is a constant in the demo shop's source. Proposed: yes.
 
 I will not scaffold, vendor the runtime, or write the library until you approve.

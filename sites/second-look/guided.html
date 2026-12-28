@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>One step at a time · Second Look</title>
+  <link rel="stylesheet" href="./emergency.css">
+  <link rel="stylesheet" href="./now.css">
+  <link rel="stylesheet" href="./guided.css">
+  <script type="module" src="./guided-page.js"></script>
+</head>
+<body>
+  <header>
+    <a href="./" class="brand" aria-label="Second Look home">Second Look</a>
+    <span>One step at a time</span>
+  </header>
+  <main>
+    <div class="emergency">
+      <p><strong>Immediate danger?</strong>Outside Australia, call your local emergency number.</p>
+      <a href="tel:000" aria-label="Call 000 in Australia">Call 000<span>Australia</span></a>
+    </div>
+    <p class="priority"><strong>Paid or shared banking details?</strong> Call your bank now on the number on your card. If someone can see your screen, use another safe device.</p>
+    <section class="pause" id="fallback">
+      <h1>Take one step at a time.</h1>
+      <p>If it’s safe, hang up or stop replying. Pause payments and keep codes private.</p>
+      <p>Check the request through an official app or a number you already know. You can use the links below without answering any questions.</p>
+    </section>
+    <section id="guide" aria-labelledby="prompt" hidden>
+      <div id="position">
+        <span id="counter"></span>
+        <div id="track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <h1 id="prompt" tabindex="-1" aria-describedby="explain"></h1>
+      <p id="explain"></p>
+      <blockquote id="words" hidden>“I’m going to stop here and check this myself.”</blockquote>
+      <div id="answers" role="group" aria-labelledby="prompt">
+        <button type="button" data-pick="yes">Yes</button>
+        <button type="button" data-pick="no">No</button>
+        <button type="button" data-pick="unsure">I’m not sure</button>
+        <button type="button" data-pick="skip">Skip</button>
+      </div>
+      <a id="step" class="action" hidden></a>
+      <button type="button" data-pick="continue" hidden>Continue when ready</button>
+      <button type="button" data-pick="finish">Show me steps now</button>
+      <div id="tools">
+        <button type="button" data-pick="back">← Back</button>
+        <button type="button" data-pick="reset">Clear and start over</button>
+      </div>
+    </section>
+    <nav aria-label="Get help at any time">
+      <a class="action" href="./now.html">On a call now</a>
+      <a class="action" href="./recovery.html">Recovery steps</a>
+      <a class="back" href="./on-my-own.html#services">Find professional help</a>
+    </nav>
+  </main>
+  <footer>Every question is optional. No names or messages needed. This page doesn’t send or save your answers.<p>Second Look · Sovereign Hive Security</p></footer>
+</body>
+</html>

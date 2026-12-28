@@ -1,0 +1,89 @@
+form { margin-top: 1rem }
+form small { margin: 0 0 .6rem }
+textarea { width: 100%; padding: .9rem; font: inherit; border: 1px solid #667e76; border-radius: .65rem; resize: vertical }
+form div { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem }
+button[type=button] { background: #e1ebe5; color: #124f45 }
+button:disabled { opacity: .65; cursor: default }
+#status:empty { margin: 0 }
+section, footer { margin-top: 2rem; border-top: 1px solid #bacbc3 }
+#summary { scroll-margin-top: 1rem }
+li h3 { font-size: 1.15rem; margin: .55rem 0 }
+li p { margin: .4rem 0 }
+q { background: #ffedbb; padding: .12rem .35rem; overflow-wrap: anywhere }
+li strong { color: #006354 }
+@media(max-width: 32rem) { #check { width: 100% } }
+.mode { margin-top: 0 }
+.mode legend { font: inherit; font-weight: 650 }
+.mode div { margin: 0 }
+.mode label { padding: .55rem .7rem; font-size: .98rem }
+#overview > aside { margin: 1rem 0 }
+#overview p { margin: .55rem 0 }
+#overview a { font-weight: 650 }
+#signals.timeline { margin-left: .55rem; border-left: 2px solid #94aca4; padding-left: 1rem }
+.timeline li { position: relative; scroll-margin-top: 1rem }
+.timeline li::before { content: ""; position: absolute; top: 1.5rem; left: -1.43rem; width: .75rem; height: .75rem; border-radius: 50%; background: #006354 }
+.timeline li:target { outline: 2px solid #006354 }
+.timeline li.quiet { background: transparent; padding-block: .3rem }
+.timeline li.quiet::before { background: #94aca4; top: 1.1rem }
+.timeline h4 { margin: 1rem 0 .2rem }
+#circle fieldset { margin-top: 1.6rem }
+#circle select { width: 100%; font: inherit; padding: .7rem; background: white; color: inherit; border: 1px solid #76968e; border-radius: .6rem }
+#circle button { margin-top: .7rem }
+#circle .approval { margin: 1rem 0 .35rem }
+#circle small { font-size: .94rem }
+#circle .tools { display: flex; gap: .5rem; flex-wrap: wrap }
+#note { background: white; padding: 1.25rem; white-space: pre-wrap; border: 1px solid #76968e; border-radius: .65rem; line-height: 1.5 }
+#note::selection { background: #ffe7a6 }
+@media print {
+  body:has(#circle:not([hidden])) { width: 100%; background: white; color: black }
+  body:has(#circle:not([hidden])) header,
+  #circle > :not(section), #circle section > :not(#note),
+  #circle:not(:has(#reviewed:checked)) #note { display: none !important }
+  #circle section, #note { border: none; padding: 0; margin: 0 }
+}
+.finding + .finding { border-top: 1px solid #c5d6cd; margin-top: 1rem; padding-top: .35rem }
+.finding strong { display: block; margin: .4rem 0 }
+.finding button[type=button] { background: transparent; color: #006354; text-decoration: underline; padding: .4rem 0; font-size: .98rem; min-height: 44px }
+.finding summary { cursor: pointer; padding: .6rem 0; font-weight: 650 }
+.finding dl { background: #f2f6f3; padding: 1rem; border-radius: .6rem; margin: .3rem 0 }
+.finding dt { font-weight: 650 }
+.finding dd { margin: .2rem 0 1rem }
+.finding dd:last-child { margin-bottom: 0 }
+#words::selection { background: #ffe193; color: #163832 }
+#return-finding { margin-block: .4rem }
+#urgent-help:not([hidden]) ~ #pause-advice { display: none }
+
+#clarification [hidden] { display: none !important }
+#clarification { margin: 1rem 0; padding: .9rem 1rem; background: #e5efe9; border: 1px solid #adc9bd; border-radius: .85rem }
+#clarification summary { cursor: pointer; padding: .4rem 0; font-weight: 700 }
+#clarification summary span { display: block; padding-left: 1.12rem; font-size: .94rem; font-weight: 500 }
+#clarification fieldset { margin: 1.1rem 0 }
+#clarification legend { font: 650 1rem/1.4 system-ui,sans-serif; margin-bottom: .65rem }
+#clarification fieldset div:not(.notice) { grid-template-columns: repeat(auto-fit, minmax(min(7rem, 100%), 1fr)); gap: .4rem }
+#clarification label { font-weight: 500; font-size: .97rem; padding: .6rem; gap: .45rem }
+#clarification label:has(:checked) { box-shadow: inset 0 0 0 1px #006354 }
+#clarification p { font-size: 1rem; margin: .55rem 0 }
+#clarification #general-now { padding: .5rem 0; text-decoration: underline; background: transparent; min-height: 44px }
+#clarification .follow-up { border-top: 1px solid #adc9bd; padding-block: .35rem }
+#clarification .follow-up summary { color: #124f45 }
+#clarification .follow-up summary span { font-size: .9rem }
+#general-steps { background: white; border-radius: .7rem; padding: .6rem 1rem 1rem }
+#general-steps a { display: inline-block; padding-top: .4rem }
+#clarification #show-steps { background: #006354; color: white }
+#clarification details[open] ~ #edit-answers, #answer-results[hidden] ~ #edit-answers { display: none }
+#clarification #edit-answers { margin-top: .5rem; background: white; border: 1px solid #006354 }
+#clarification #clear-answers { text-decoration: underline; min-height: 44px; background: transparent }
+#shared-help { display: block; margin-top: .7rem }
+#answer-emergency, .circle-emergency { color: #602b18; font-weight: 650 }
+#answer-title { scroll-margin-top: 1rem; margin-bottom: .4rem }
+#answer-results ol { margin-bottom: 0 }
+#answer-results li { padding: 1rem }
+#answer-results li p { margin-bottom: 0 }
+#answer-results li a { display: inline-block; margin-top: .65rem }
+#wording-title { margin: 1.6rem 0 .3rem }
+@media (max-width: 39rem) {
+  #clarification { padding: .7rem }
+  .mode div { grid-template-columns: minmax(0,1fr) }
+}
+@media print { #clarification { display: none !important } }
+#urgent-help:not([hidden]) + #safety-note { display: none }

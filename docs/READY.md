@@ -8,7 +8,7 @@ Second Look checks a request before someone pays or changes saved bank details. 
 
 Say "check a request before you pay or change bank details." Do not say the page verifies a sender, stops a scammer, or guarantees the money is safe.
 
-The business line is "built by Sovereign Hive Security (pre-launch)". No price, no sign-up, no waitlist that takes payment.
+The business line is "Built by Sovereign Hive Security". No price, no sign-up, no waitlist that takes payment.
 
 ## What is already in this tree
 

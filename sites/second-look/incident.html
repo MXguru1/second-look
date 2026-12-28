@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>My incident · Second Look</title>
+  <link rel="stylesheet" href="./recovery.css">
+  <link rel="stylesheet" href="./incident.css">
+  <script type="module" src="./incident-page.js"></script>
+</head>
+<body>
+  <header><a href="./">◉ Second Look</a><a href="./recovery.html" target="_blank" rel="noopener">Recovery steps ↗</a></header>
+  <main>
+    <h1>My incident</h1>
+    <aside><strong>Only in this tab.</strong> Closing, leaving or refreshing this page clears your entries. Nothing is uploaded or saved automatically. Save an encrypted file to continue later. A text report is unencrypted and cannot reopen your workspace.</aside>
+    <p>Keep originals somewhere safe. Record descriptions and references here. Leave out passwords, codes, full account numbers and intimate images.</p>
+    <div id="file-actions" hidden>
+      <button id="open-file">Open encrypted file</button>
+      <button id="save-file" disabled>Save encrypted file</button>
+      <p id="file-status" role="status"></p>
+    </div>
+    <dialog id="file-dialog" aria-labelledby="file-title">
+      <form id="file-form" autocomplete="off">
+        <h2 id="file-title"></h2>
+        <p id="file-info"></p>
+        <label id="file-label">Second Look file (.slf)<input id="source-file" type="file" accept=".slf" required></label>
+        <label>Passphrase<input type="password" id="phrase" autocomplete="off" required spellcheck="false"></label>
+        <label id="repeat-label">Repeat passphrase<input type="password" id="repeat-phrase" autocomplete="new-password" required></label>
+        <p id="file-error" role="alert"></p>
+        <button id="file-submit">Continue</button>
+        <button type="button" id="file-cancel">Cancel</button>
+      </form>
+    </dialog>
+    <noscript>This workspace needs JavaScript. No entries have been saved.</noscript>
+    <form id="entry" autocomplete="off" hidden>
+      <h2 id="heading">Add an entry</h2>
+      <div class="pair">
+        <label>Date<input id="date" type="date" min="0001-01-01" max="9999-12-31" required></label>
+        <label>Entry type<select id="kind"></select></label>
+      </div>
+      <label id="amount-label" hidden>Amount in AUD<input id="amount" inputmode="decimal" placeholder="0.00" maxlength="12" required disabled></label>
+      <label><span id="prompt">What happened?</span>
+        <textarea id="note" rows="3" maxlength="500" spellcheck="false" autocorrect="off" required></textarea>
+      </label>
+      <button id="save">Add to timeline</button>
+      <button type="button" id="cancel" hidden>Cancel edit</button>
+    </form>
+    <p role="status" id="status"></p>
+    <section id="workspace" hidden>
+      <div class="pair">
+        <h2>Timeline</h2>
+        <button type="button" id="clear">Clear workspace</button>
+      </div>
+      <p id="progress"></p>
+      <p id="balance"></p>
+      <p>Tick only the entries you want to include. Each selected entry is shared in full if you give someone the report.</p>
+      <ol id="entries"></ol>
+      <h2>Prepare a report</h2>
+      <label>Who is this for?
+        <select id="audience" autocomplete="off">
+          <option value="bank">Bank</option><option value="police">Police</option><option value="support">Support person</option>
+        </select>
+      </label>
+      <p>Changing the recipient changes the introduction. Check your selection and remove private details yourself.</p>
+      <p id="empty">Select at least one entry to preview your report.</p>
+      <div id="review" hidden>
+        <pre id="preview"></pre>
+        <label class="tick"><input id="approved" type="checkbox" autocomplete="off"> I’ve reviewed every line and am ready to save or print this report.</label>
+        <button id="download" disabled>Save text file</button>
+        <button id="print" disabled>Print report</button>
+        <small>Nothing is submitted. The file is plain text. Choose a private location outside synced folders or use a private printer. Clearing this page won’t remove those copies.</small>
+      </div>
+    </section>
+    <footer>Built by Sovereign Hive Security</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Help during a call or chat · Second Look</title>
+  <link rel="stylesheet" href="./emergency.css">
+  <link rel="stylesheet" href="./now.css">
+</head>
+<body>
+  <header>
+    <a href="./" class="brand" aria-label="Second Look home">Second Look</a>
+    <span>Call or chat</span>
+  </header>
+  <main>
+    <div class="emergency">
+      <p><strong>Immediate danger?</strong>Outside Australia, call your local emergency number.</p>
+      <a href="tel:000" aria-label="Call 000 in Australia">Call 000<span>Australia</span></a>
+    </div>
+    <section class="pause">
+      <h1>You can pause.</h1>
+      <p id="end-call">If it’s safe, hang up or stop replying.</p>
+      <p id="hold"><strong>Don’t send money, approve a login or share a code.</strong></p>
+      <blockquote id="say">“I’ll stop and check this myself.”</blockquote>
+    </section>
+    <div class="priority">
+      <p id="safer"><strong>Screen visible to them?</strong> Use another trusted device for help.</p>
+      <p id="paid"><strong>Paid or shared bank details?</strong> Call your bank now on the number on your card.</p>
+    </div>
+    <nav aria-label="Recovery and private support">
+      <a class="action" id="recover" href="./recovery.html">Recovery steps</a>
+      <a class="action" id="draft" href="./message.html#circle">Draft a note</a>
+      <small>Write to someone you trust. Nothing is sent.</small>
+      <a id="independent" href="./on-my-own.html">I have no one to ask →</a>
+    </nav>
+    <section class="paid">
+      <h2>When you reach your bank</h2>
+      <p>Ask them to secure your account and try to stop the payment. Tell them if someone had access to your device.</p>
+    </section>
+    <section class="support">
+      <h2>Want someone with you?</h2>
+      <p id="support-words">If it’s safe, call someone you trust on a number you know. Try “Can you stay with me and help me check this?”</p>
+    </section>
+    <section class="more">
+      <h2>More help for this moment</h2>
+      <details id="device">
+        <summary>They can control my device</summary>
+        <p>If it’s safe, disconnect the affected device from Wi-Fi, mobile data and any network cable. Use another trusted device to contact your bank. Keep the affected device offline until someone you trust can check it.</p>
+        <p>If changing settings could put you at risk, leave them alone. Seek help privately from a safer device.</p>
+      </details>
+      <details id="money">
+        <summary>They want me to move money</summary>
+        <p>Don’t transfer money to a “safe account”. If it’s safe, end the call. Check directly with your bank using the number on your card, even if the caller knew your details.</p>
+      </details>
+      <details id="access">
+        <summary>They want a code or an app installed</summary>
+        <p>Keep passwords and codes private. Don’t install an app, share your screen or accept a sign-in request for them. Contact the organisation through its official app or a number you already trust.</p>
+      </details>
+    </section>
+    <a class="back" href="./help.html">Get help without a message</a>
+  </main>
+  <footer>Second Look · Sovereign Hive Security</footer>
+</body>
+</html>

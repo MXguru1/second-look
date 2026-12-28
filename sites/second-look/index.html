@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Second Look</title>
   <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./emergency.css">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./assistant.css">
   <script type="module" src="./site.js"></script>
@@ -12,16 +13,102 @@
 <body>
   <header class="top">
     <p class="mark">Second Look</p>
-    <h1>Someone asked you for money, or for a new bank account.</h1>
-    <p class="lede">This page cannot open your email. You bring the words here yourself. The steps are written out below. Take them one at a time.</p>
+    <h1>What’s happening right now?</h1>
+    <div class="emergency"><p><strong>Immediate danger?</strong> Outside Australia, call your local emergency number.</p><a href="tel:000" aria-label="Call 000 in Australia">Call 000<span>Australia</span></a></div>
+    <a id="active-help" href="./now.html">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
+        <path d="M13 10v12m6-12v12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span>It’s happening right now<small>Get help during a call or chat</small></span>
+    </a>
+    <p class="lede">If it’s safe, hang up or stop replying.</p>
   </header>
   <main>
     <section class="urgent">
-      <h2>If you have already sent the money</h2>
-      <p>Stop. Do not copy the email yet. Phone your bank now and ask them to stop the payment. Use the number on the back of your card, or the number in your bank's own app. Do not use a number from the message.</p>
-      <p><a href="https://www.scamwatch.gov.au/stop-check-protect/what-to-do-if-youve-been-scammed">What to do if money has already moved</a></p>
+      <h2>Already paid or shared bank details?</h2>
+      <p>Call your bank now from a trusted phone using the number on your card. Ask them to secure your accounts and try to stop the payment.</p>
+      <a class="recover" href="./recovery.html">Get my recovery steps →</a>
     </section>
-    <details class="help more" open>
+    <p class="circle-link"><a href="./guided.html">I don’t know what to do →</a> Take it one question at a time. Skip any question.</p>
+    <p class="circle-link"><a href="./on-my-own.html">I have no one to ask →</a> Check a request on your own or find professional help.</p>
+    <p class="circle-link"><a href="./help.html">Get help without a message →</a> Get general steps immediately or answer a few optional questions.</p>
+    <section class="situations" aria-label="Help for your situation">
+      <details id="live">
+        <summary>Someone is contacting me right now</summary>
+        <p>If it’s safe, hang up or stop replying. Decline requests to approve a login, share your screen or read out a code. You don’t owe anyone an explanation.</p>
+        <blockquote>“I’m going to stop here and check this myself.”</blockquote>
+        <p><a href="./now.html">Get immediate steps for this call or chat</a></p>
+        <p>Call back using a number you already trust. Ignore any number or link the caller gives you. <a href="./recovery.html">Already shared something?</a></p>
+      </details>
+      <details id="threat">
+        <summary>I’m being threatened or blackmailed</summary>
+        <p>This is not your fault. If you’re in immediate danger in Australia, call <a href="tel:000">000</a>. If safe, stop responding. Don’t pay or send more images.</p>
+        <p>Record the account name, time and wording of threats if safe. Leave intimate images out of this site. Don’t copy or forward them. Report the account to the platform and block it if safe.</p>
+        <p>Talk to someone you trust. If you’re under 18, tell a trusted adult now. For threats involving intimate images, see <a rel="noreferrer" href="https://www.esafety.gov.au/young-people/someone-threatening-to-share-my-nudes">eSafety’s steps for getting help</a>. For online blackmail, <a rel="noreferrer" href="https://www.cyber.gov.au/submit-a-report">report cybercrime to police</a>.</p>
+      </details>
+      <details id="device">
+        <summary>Someone has access to my device</summary>
+        <p>Disconnect the affected device from Wi-Fi, mobile data and any network cable. Use a different trusted device to contact your bank and secure accounts. Keep the affected device offline until a trusted technician checks it.</p>
+        <p><a href="./recovery.html">Open recovery steps</a> and select “I gave someone device access”.</p>
+      </details>
+      <details id="unsure">
+        <summary>I’m unsure where to start</summary>
+        <p>Pause any payment. Check with someone you trust using contact details you already have.</p>
+        <div id="questions" hidden>
+          <fieldset>
+            <legend>Which of these apply? Choose as many as you need.</legend>
+            <label><input type="checkbox" autocomplete="off" value="danger"> Someone is in immediate danger</label>
+            <label><input type="checkbox" autocomplete="off" value="device"> Someone can control my device</label>
+            <label><input type="checkbox" autocomplete="off" value="live"> They’re still contacting me</label>
+            <label><input type="checkbox" autocomplete="off" value="paid"> I paid or shared banking details or a bank code</label>
+            <label><input type="checkbox" autocomplete="off" value="threat"> They’re threatening me</label>
+            <label><input type="checkbox" autocomplete="off" value="shared"> I shared a password, code or ID</label>
+          </fieldset>
+          <button type="button" id="show-guide">Show my next steps</button>
+          <button type="button" id="reset-guide">Clear choices</button>
+          <h3 id="guide-title" tabindex="-1"></h3>
+          <ol>
+            <li data-step="danger">Call <a href="tel:000">000</a> now in Australia for immediate danger. Outside Australia call local emergency services.</li>
+            <li data-step="device">Disconnect the affected device from the internet. Use another trusted device for calls and account recovery.</li>
+            <li data-step="live">Hang up or stop replying if safe. Decline any new login or payment approvals.</li>
+            <li data-step="paid">Call your bank now on the number on your card. Ask it to secure your accounts and try to recall the payment.</li>
+            <li data-step="threat">Don’t pay or send images. Tell someone you trust. <a rel="noreferrer" href="https://www.cyber.gov.au/submit-a-report">Report online blackmail</a>.</li>
+            <li data-step="shared">Use a trusted device to secure affected accounts through their official apps. For exposed ID, contact the issuer and ask about replacement.</li>
+            <li data-step="verify">Avoid links in the message. Contact the person or organisation independently, even if a message check finds nothing.</li>
+          </ol>
+          <p><a href="./recovery.html">Open the full recovery checklist</a> · <a href="./message.html">Check the wording</a></p>
+        </div>
+      </details>
+    </section>
+    <h2>Check a request</h2>
+    <nav class="choices" aria-label="Choose a check">
+      <a href="./message.html">Check a message <span>Text, email or call · No bill needed</span></a>
+      <a href="./message.html?view=conversation">Check a conversation <span>See what changed across messages</span></a>
+      <a href="#desk">Compare bills <span>Check a change of bank details</span></a>
+    </nav>
+    <p class="circle-link"><a href="./message.html#circle">Ask someone I trust →</a> Prepare a private note without pasting a message.</p>
+    <p class="circle-link"><a href="./incident.html">Organise my incident →</a> Record events, track payments and prepare a report in this tab.</p>
+    <section class="situations" aria-label="Payment and family support">
+      <details id="payment">
+        <summary>Someone is asking me for money</summary>
+        <p>Hold the payment. Call the person or business on a number you already know. Ask them to confirm the request and any change of bank details. A matching bill alone cannot confirm who contacted you.</p>
+        <p><a href="#desk">Compare bills</a> · <a href="./message.html">Check a request without a bill</a></p>
+      </details>
+      <details id="refund">
+        <summary>Someone offered to recover my money</summary>
+        <p>A second approach after a loss can be another scam. Pause if someone promises a refund in return for a fee, tax, ID or access to your device. Don’t give them codes or passwords.</p>
+        <p>Ask your bank directly about recovery. <a rel="noreferrer" href="https://www.scamwatch.gov.au/types-of-scams/money-recovery-scams">Check Scamwatch’s warning signs</a> · <a href="./recovery.html">I’ve already paid</a></p>
+      </details>
+      <details id="support">
+        <summary>I’m worried about someone I care about</summary>
+        <p>Find a private moment. Listen first and ask permission to help. Leave them in control of their phone, accounts and decisions.</p>
+        <blockquote>“I’m glad you told me. Would you like me to sit with you while we check this together?”</blockquote>
+        <p>If money has moved, offer to stay while they call their bank. <a rel="noreferrer" href="https://www.scamwatch.gov.au/stop-check-protect/help-someone-whos-being-scammed">Read Scamwatch’s guidance for supporters</a>.</p>
+      </details>
+    </section>
+    <h2>Compare a payment request</h2>
+    <details class="help more">
       <summary>How to get the email into the box</summary>
       <p>Copy means the words are picked up. Paste means those words are put down here. You do the first part in your email. You do the second part on this page.</p>
       <p>Do not tap any blue word or button inside the email. Start in a blank spot, so the line that says who sent it comes too.</p>
@@ -92,6 +179,7 @@
         </ol>
       </div>
     </details>
+    <p>Leave out passwords, codes, account numbers and personal details.</p>
     <form id="desk" autocomplete="off">
       <div class="pair">
         <div>
@@ -167,9 +255,10 @@
     </details>
   </main>
   <footer>
-    <p>This is a second opinion, not a guarantee. The check does not send your message anywhere. If you open the helper, that chat goes to the model in its settings, not to us.</p>
-    <p>built by Sovereign Hive Security (pre-launch). <a href="./interop.html">For reviewers</a>.</p>
+    <p>This is a second opinion, not a guarantee. What you paste stays on this device. It is not sent to us.</p>
+    <p>Built by Sovereign Hive Security. <a href="./interop.html">For reviewers</a>.</p>
   </footer>
+  <script type="module" src="./guide-page.js"></script>
   <script type="module" src="./page.js"></script>
 </body>
 </html>

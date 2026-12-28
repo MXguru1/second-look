@@ -1,0 +1,14 @@
+nav a[href="#services"] { background: #e1eee6; color: #054f43; border: 1px solid #467567 }
+nav { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)) }
+.more { margin: .55rem 0 }
+details a { margin: 0 .9rem .6rem }
+#services { padding: 0; scroll-margin-top: 1rem }
+#services > p, #services small { margin: .55rem .25rem }
+article { background: white; border: 1px solid #b6ccc1; border-radius: .75rem; padding: 1rem; margin: .85rem 0 }
+h3 { font-size: 1.12rem; margin: 0 0 .4rem }
+article blockquote, details blockquote { color: #18493e; border-color: #40836b; font-size: 1.1rem }
+details blockquote { margin: 0 .9rem 1rem }
+.contact { display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; margin-top: .7rem }
+.contact a[href^="tel:"] { background: #006354; color: white; padding: .6rem .9rem; border-radius: .55rem; text-decoration: none }
+#services small { display: block; text-align: left }
+footer p { margin-top: .65rem; font-weight: 650 }

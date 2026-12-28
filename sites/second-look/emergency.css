@@ -1,0 +1,9 @@
+.emergency { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: .6rem .75rem; background: #f8e8df; color: #662b1d; border-radius: .85rem }
+.emergency p { margin: 0; flex: 1 1 10rem; font-size: .92rem; line-height: 1.35 }
+.emergency strong { display: block; font-size: 1.04rem }
+.emergency a { display: flex; align-items: center; min-height: 48px; font-weight: 700; font-size: 1.075rem; flex: 1 0 auto; flex-direction: column; justify-content: center; margin-left: auto; padding: .45rem .65rem; border-radius: .6rem; background: #862e22; color: white; line-height: 1.25; text-decoration: none }
+.emergency a span { font-size: .85rem; font-weight: 500 }
+@media (min-width: 40rem) {
+  .emergency p { flex: 1 }
+  .emergency a { flex: 0 0 auto; flex-direction: row; gap: .55rem; padding-inline: 1.2rem }
+}
