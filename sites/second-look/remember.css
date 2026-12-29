@@ -1,0 +1,31 @@
+body { width: min(92%, 38rem); background: #f7f9f5 }
+header { gap: .4rem; padding: .6rem 0 }
+.danger { justify-content: center; flex-wrap: wrap; gap: .3rem; background: #fbece6; color: #842e20; border-radius: .65rem; padding: .45rem .75rem; text-decoration: none; font-size: .95rem }
+.danger small { font-weight: 500; font-size: .88rem }
+.priority { font-size: 1rem; background: #fcf0db; color: #4b381c }
+section { padding: .3rem 0 0 }
+h1 { font-size: clamp(1.65rem, 6vw, 2.25rem); letter-spacing: -.035em }
+section > p { margin: .55rem 0 1rem; font-size: 1rem }
+summary { padding: .85rem 1rem; min-height: 3.5rem }
+summary span { display: none; font-size: .95rem; text-decoration: underline; text-underline-offset: .18rem }
+details[open] summary span { display: inline }
+details[open] summary::after { display: none }
+.topics:has(details[open]) details:not([open]), section:has(details[open]) > p:first-of-type { display: none }
+.finished { display: none; font-weight: 600; text-align: center }
+.topics:has(details[open]) + .finished { display: block; margin-bottom: 0 }
+details p { padding: .9rem 1rem }
+details a { padding: .5rem 1rem; margin-bottom: .5rem }
+blockquote { margin: 0 1rem 1rem; color: #12493f; border-color: #57a289 }
+nav { grid-template-columns: 1fr; gap: 0 }
+nav a { padding: .4rem 0; font-size: 1rem }
+footer p { margin-top: .5rem; font-weight: 600 }
+@media (max-width: 32rem) {
+  .danger { flex-direction: column; gap: 0; padding: .3rem .5rem }
+}
+@media (max-width: 23rem) {
+  header .brand { font-size: 1.05rem }
+  .danger { font-size: .85rem }
+  main { gap: .5rem }
+  section > p { margin: .35rem 0 .65rem }
+  summary { font-size: 1rem; padding: .65rem .8rem }
+}

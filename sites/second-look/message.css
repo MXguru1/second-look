@@ -1,4 +1,9 @@
-form { margin-top: 1rem }
+#checker > h1 { margin: .45em 0 }
+#checker > aside { padding: .85rem }
+#always-emergency { margin: 0 }
+.message-help { margin-top: .5rem }
+.message-help a { display: flex; align-items: center; min-height: 44px }
+#checker > form { margin-top: .5rem }
 form small { margin: 0 0 .6rem }
 textarea { width: 100%; padding: .9rem; font: inherit; border: 1px solid #667e76; border-radius: .65rem; resize: vertical }
 form div { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem }

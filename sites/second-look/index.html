@@ -5,258 +5,226 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Second Look</title>
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./emergency.css">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./assistant.css">
   <script type="module" src="./site.js"></script>
+  <link rel="stylesheet" href="./visual-guide.css">
+  <script type="module" src="./visual-guide.js"></script>
 </head>
-<body>
-  <header class="top">
-    <p class="mark">Second Look</p>
-    <h1>What’s happening right now?</h1>
-    <div class="emergency"><p><strong>Immediate danger?</strong> Outside Australia, call your local emergency number.</p><a href="tel:000" aria-label="Call 000 in Australia">Call 000<span>Australia</span></a></div>
-    <a id="active-help" href="./now.html">
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
-        <path d="M13 10v12m6-12v12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+<body class="home">
+  <header class="home-head">
+    <div class="wordmark">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="12" cy="16" r="10" fill="#b0dfc8"/>
+        <circle cx="20" cy="16" r="10" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <path d="m15 16 3.5 3.5L25 13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
       </svg>
-      <span>It’s happening right now<small>Get help during a call or chat</small></span>
-    </a>
-    <p class="lede">If it’s safe, hang up or stop replying.</p>
+      Second Look
+    </div>
+    <div class="emergency">
+      <a href="tel:000" aria-label="In immediate danger? Call 000 in Australia">In danger? Call 000 <small>Australia</small></a>
+    </div>
   </header>
   <main>
-    <section class="urgent">
-      <h2>Already paid or shared bank details?</h2>
-      <p>Call your bank now from a trusted phone using the number on your card. Ask them to secure your accounts and try to stop the payment.</p>
-      <a class="recover" href="./recovery.html">Get my recovery steps →</a>
-    </section>
-    <p class="circle-link"><a href="./guided.html">I don’t know what to do →</a> Take it one question at a time. Skip any question.</p>
-    <p class="circle-link"><a href="./on-my-own.html">I have no one to ask →</a> Check a request on your own or find professional help.</p>
-    <p class="circle-link"><a href="./help.html">Get help without a message →</a> Get general steps immediately or answer a few optional questions.</p>
-    <section class="situations" aria-label="Help for your situation">
-      <details id="live">
-        <summary>Someone is contacting me right now</summary>
-        <p>If it’s safe, hang up or stop replying. Decline requests to approve a login, share your screen or read out a code. You don’t owe anyone an explanation.</p>
-        <blockquote>“I’m going to stop here and check this myself.”</blockquote>
-        <p><a href="./now.html">Get immediate steps for this call or chat</a></p>
-        <p>Call back using a number you already trust. Ignore any number or link the caller gives you. <a href="./recovery.html">Already shared something?</a></p>
-      </details>
-      <details id="threat">
-        <summary>I’m being threatened or blackmailed</summary>
-        <p>This is not your fault. If you’re in immediate danger in Australia, call <a href="tel:000">000</a>. If safe, stop responding. Don’t pay or send more images.</p>
-        <p>Record the account name, time and wording of threats if safe. Leave intimate images out of this site. Don’t copy or forward them. Report the account to the platform and block it if safe.</p>
-        <p>Talk to someone you trust. If you’re under 18, tell a trusted adult now. For threats involving intimate images, see <a rel="noreferrer" href="https://www.esafety.gov.au/young-people/someone-threatening-to-share-my-nudes">eSafety’s steps for getting help</a>. For online blackmail, <a rel="noreferrer" href="https://www.cyber.gov.au/submit-a-report">report cybercrime to police</a>.</p>
-      </details>
-      <details id="device">
-        <summary>Someone has access to my device</summary>
-        <p>Disconnect the affected device from Wi-Fi, mobile data and any network cable. Use a different trusted device to contact your bank and secure accounts. Keep the affected device offline until a trusted technician checks it.</p>
-        <p><a href="./recovery.html">Open recovery steps</a> and select “I gave someone device access”.</p>
-      </details>
-      <details id="unsure">
-        <summary>I’m unsure where to start</summary>
-        <p>Pause any payment. Check with someone you trust using contact details you already have.</p>
-        <div id="questions" hidden>
-          <fieldset>
-            <legend>Which of these apply? Choose as many as you need.</legend>
-            <label><input type="checkbox" autocomplete="off" value="danger"> Someone is in immediate danger</label>
-            <label><input type="checkbox" autocomplete="off" value="device"> Someone can control my device</label>
-            <label><input type="checkbox" autocomplete="off" value="live"> They’re still contacting me</label>
-            <label><input type="checkbox" autocomplete="off" value="paid"> I paid or shared banking details or a bank code</label>
-            <label><input type="checkbox" autocomplete="off" value="threat"> They’re threatening me</label>
-            <label><input type="checkbox" autocomplete="off" value="shared"> I shared a password, code or ID</label>
-          </fieldset>
-          <button type="button" id="show-guide">Show my next steps</button>
-          <button type="button" id="reset-guide">Clear choices</button>
-          <h3 id="guide-title" tabindex="-1"></h3>
-          <ol>
-            <li data-step="danger">Call <a href="tel:000">000</a> now in Australia for immediate danger. Outside Australia call local emergency services.</li>
-            <li data-step="device">Disconnect the affected device from the internet. Use another trusted device for calls and account recovery.</li>
-            <li data-step="live">Hang up or stop replying if safe. Decline any new login or payment approvals.</li>
-            <li data-step="paid">Call your bank now on the number on your card. Ask it to secure your accounts and try to recall the payment.</li>
-            <li data-step="threat">Don’t pay or send images. Tell someone you trust. <a rel="noreferrer" href="https://www.cyber.gov.au/submit-a-report">Report online blackmail</a>.</li>
-            <li data-step="shared">Use a trusted device to secure affected accounts through their official apps. For exposed ID, contact the issuer and ask about replacement.</li>
-            <li data-step="verify">Avoid links in the message. Contact the person or organisation independently, even if a message check finds nothing.</li>
-          </ol>
-          <p><a href="./recovery.html">Open the full recovery checklist</a> · <a href="./message.html">Check the wording</a></p>
-        </div>
-      </details>
-    </section>
-    <h2>Check a request</h2>
-    <nav class="choices" aria-label="Choose a check">
-      <a href="./message.html">Check a message <span>Text, email or call · No bill needed</span></a>
-      <a href="./message.html?view=conversation">Check a conversation <span>See what changed across messages</span></a>
-      <a href="#desk">Compare bills <span>Check a change of bank details</span></a>
+    <div class="welcome">
+      <h1>Worried it’s a scam?</h1>
+      <p>No typing, copying or saving files.</p>
+    </div>
+    <nav class="start-choices" aria-label="Where would you like to start?">
+      <a id="active-help" href="./now.html">I’m on a call or chat
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 3H4a2 2 0 0 0-2 2c0 8 9 17 17 17a2 2 0 0 0 2-2v-3l-5-2-2 2a18 18 0 0 1-7-7l2-2-2-5Z"/>
+          <path d="M15 7a3 3 0 0 1 3 3m-3-7a7 7 0 0 1 7 7"/>
+        </svg>
+      </a>
+      <a href="./remember.html">I got a message
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H9l-6 4V7a3 3 0 0 1 3-3Z"/>
+          <path d="M8 9h8m-8 4h5"/>
+        </svg>
+      </a>
+      <a class="guided" href="./guided.html">I don’t know what to do
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5"/>
+          <path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .5-1.5 1-1.5 2.4M12 17h.01"/>
+        </svg>
+      </a>
     </nav>
-    <p class="circle-link"><a href="./message.html#circle">Ask someone I trust →</a> Prepare a private note without pasting a message.</p>
-    <p class="circle-link"><a href="./incident.html">Organise my incident →</a> Record events, track payments and prepare a report in this tab.</p>
-    <section class="situations" aria-label="Payment and family support">
-      <details id="payment">
-        <summary>Someone is asking me for money</summary>
-        <p>Hold the payment. Call the person or business on a number you already know. Ask them to confirm the request and any change of bank details. A matching bill alone cannot confirm who contacted you.</p>
-        <p><a href="#desk">Compare bills</a> · <a href="./message.html">Check a request without a bill</a></p>
-      </details>
-      <details id="refund">
-        <summary>Someone offered to recover my money</summary>
-        <p>A second approach after a loss can be another scam. Pause if someone promises a refund in return for a fee, tax, ID or access to your device. Don’t give them codes or passwords.</p>
-        <p>Ask your bank directly about recovery. <a rel="noreferrer" href="https://www.scamwatch.gov.au/types-of-scams/money-recovery-scams">Check Scamwatch’s warning signs</a> · <a href="./recovery.html">I’ve already paid</a></p>
-      </details>
-      <details id="support">
-        <summary>I’m worried about someone I care about</summary>
-        <p>Find a private moment. Listen first and ask permission to help. Leave them in control of their phone, accounts and decisions.</p>
-        <blockquote>“I’m glad you told me. Would you like me to sit with you while we check this together?”</blockquote>
-        <p>If money has moved, offer to stay while they call their bank. <a rel="noreferrer" href="https://www.scamwatch.gov.au/stop-check-protect/help-someone-whos-being-scammed">Read Scamwatch’s guidance for supporters</a>.</p>
-      </details>
+    <section class="urgent" aria-labelledby="bank-title">
+      <h2 id="bank-title">Paid or shared bank details?</h2>
+      <p>Call your bank now from a safe phone. Use the number on your card.</p>
+      <a class="recover" href="./recovery.html">Recovery steps →</a>
     </section>
-    <h2>Compare a payment request</h2>
-    <details class="help more">
-      <summary>How to get the email into the box</summary>
-      <p>Copy means the words are picked up. Paste means those words are put down here. You do the first part in your email. You do the second part on this page.</p>
-      <p>Do not tap any blue word or button inside the email. Start in a blank spot, so the line that says who sent it comes too.</p>
-      <button type="button" id="demo-pause">Stop the moving picture</button>
-      <div class="help-pick">
-        <input type="radio" name="help-device" id="help-computer" checked>
-        <label for="help-computer">On a computer</label>
-        <input type="radio" name="help-device" id="help-phone">
-        <label for="help-phone">On a phone or iPad</label>
-        <div class="demo for-computer" aria-hidden="true">
-          <p class="cap cap1">Click in the empty space above From. Not on a blue word.</p>
-          <p class="cap cap2">Hold the mouse button and drag down. The words turn shaded.</p>
-          <p class="cap cap3">Right-click the shaded words. Choose Copy.</p>
-          <p class="cap cap4">Come back to this page. Press the button under the right-hand box.</p>
-          <div class="stage">
-            <div class="scene scene-mail">
-              <div class="shade"></div>
-              <div class="cursor"></div>
-              <p class="blank">Empty space. Start here.</p>
-              <p>From: Accounts <accounts@harb0urtimber.com.au></p>
-              <p>Subject: Urgent, bank details have changed</p>
-              <p>Please pay today to our new account.</p>
-              <p>Do not call the old number.</p>
-              <div class="menu"><p>Copy</p><p class="dim">Paste</p></div>
+    <a class="independent" href="./on-my-own.html">I have no one to ask</a>
+    <details id="more-help">
+      <summary>More ways to get help</summary>
+      <p class="circle-link"><a href="./help.html">Get help without a message →</a></p>
+      <section class="situations" aria-label="Help for your situation">
+        <details id="live">
+          <summary>Someone is contacting me right now</summary>
+          <p>If it’s safe, hang up or stop replying. Decline requests to approve a login, share your screen or read out a code. You don’t owe anyone an explanation.</p>
+          <blockquote>“I’m going to stop here and check this myself.”</blockquote>
+          <p><a href="./now.html">Get immediate steps for this call or chat</a></p>
+          <p>Call back using a number you already trust. Ignore any number or link the caller gives you. <a href="./recovery.html">Already shared something?</a></p>
+        </details>
+        <details id="threat">
+          <summary>I’m being threatened or blackmailed</summary>
+          <p>This is not your fault. If you’re in immediate danger in Australia, call <a href="tel:000">000</a>. If safe, stop responding. Don’t pay or send more images.</p>
+          <p>Record the account name, time and wording of threats if safe. Leave intimate images out of this site. Don’t copy or forward them. Report the account to the platform and block it if safe.</p>
+          <p>Talk to someone you trust. If you’re under 18, tell a trusted adult now. For threats involving intimate images, see <a rel="noreferrer" href="https://www.esafety.gov.au/young-people/someone-threatening-to-share-my-nudes">eSafety’s steps for getting help</a>. For online blackmail, <a rel="noreferrer" href="https://www.cyber.gov.au/submit-a-report">report cybercrime to police</a>.</p>
+        </details>
+        <details id="device">
+          <summary>Someone has access to my device</summary>
+          <p>Disconnect the affected device from Wi-Fi, mobile data and any network cable. Use a different trusted device to contact your bank and secure accounts. Keep the affected device offline until a trusted technician checks it.</p>
+          <p><a href="./recovery.html">Open recovery steps</a> and select “I gave someone device access”.</p>
+        </details>
+        <details id="unsure">
+          <summary>I’m unsure where to start</summary>
+          <p>Pause any payment. Check with someone you trust using contact details you already have.</p>
+          <div id="questions" hidden>
+            <fieldset>
+              <legend>Which of these apply? Choose as many as you need.</legend>
+              <label><input type="checkbox" autocomplete="off" value="danger"> Someone is in immediate danger</label>
+              <label><input type="checkbox" autocomplete="off" value="device"> Someone can control my device</label>
+              <label><input type="checkbox" autocomplete="off" value="live"> They’re still contacting me</label>
+              <label><input type="checkbox" autocomplete="off" value="paid"> I paid or shared banking details or a bank code</label>
+              <label><input type="checkbox" autocomplete="off" value="threat"> They’re threatening me</label>
+              <label><input type="checkbox" autocomplete="off" value="shared"> I shared a password, code or ID</label>
+            </fieldset>
+            <button type="button" id="show-guide">Show my next steps</button>
+            <button type="button" id="reset-guide">Clear choices</button>
+            <h3 id="guide-title" tabindex="-1"></h3>
+            <ol>
+              <li data-step="danger">Call <a href="tel:000">000</a> now in Australia for immediate danger. Outside Australia call local emergency services.</li>
+              <li data-step="device">Disconnect the affected device from the internet. Use another trusted device for calls and account recovery.</li>
+              <li data-step="live">Hang up or stop replying if safe. Decline any new login or payment approvals.</li>
+              <li data-step="paid">Call your bank now on the number on your card. Ask it to secure your accounts and try to recall the payment.</li>
+              <li data-step="threat">Don’t pay or send images. Tell someone you trust. <a rel="noreferrer" href="https://www.cyber.gov.au/submit-a-report">Report online blackmail</a>.</li>
+              <li data-step="shared">Use a trusted device to secure affected accounts through their official apps. For exposed ID, contact the issuer and ask about replacement.</li>
+              <li data-step="verify">Avoid links in the message. Contact the person or organisation independently, even if a message check finds nothing.</li>
+            </ol>
+            <p><a href="./recovery.html">Open the full recovery checklist</a> · <a href="./message.html">Check the wording</a></p>
+          </div>
+        </details>
+      </section>
+      <p class="circle-link"><a href="./message.html">Check the exact words of a message →</a></p>
+      <p class="circle-link"><a href="./message.html?view=conversation">Check a conversation →</a></p>
+      <p class="circle-link"><a href="./message.html#circle">Ask someone I trust →</a> Prepare a private note without pasting a message.</p>
+      <p class="circle-link"><a href="./incident.html">Organise my incident →</a> Record events, track payments and prepare a report in this tab.</p>
+      <section class="situations" aria-label="Payment and family support">
+        <details id="payment">
+          <summary>Someone is asking me for money</summary>
+          <p>Hold the payment. Call the person or business on a number you already know. Ask them to confirm the request and any change of bank details. A matching bill alone cannot confirm who contacted you.</p>
+          <p><a href="#desk">Compare bills</a> · <a href="./message.html">Check a request without a bill</a></p>
+        </details>
+        <details id="refund">
+          <summary>Someone offered to recover my money</summary>
+          <p>A second approach after a loss can be another scam. Pause if someone promises a refund in return for a fee, tax, ID or access to your device. Don’t give them codes or passwords.</p>
+          <p>Ask your bank directly about recovery. <a rel="noreferrer" href="https://www.scamwatch.gov.au/types-of-scams/money-recovery-scams">Check Scamwatch’s warning signs</a> · <a href="./recovery.html">I’ve already paid</a></p>
+        </details>
+        <details id="support">
+          <summary>I’m worried about someone I care about</summary>
+          <p>Find a private moment. Listen first and ask permission to help. Leave them in control of their phone, accounts and decisions.</p>
+          <blockquote>“I’m glad you told me. Would you like me to sit with you while we check this together?”</blockquote>
+          <p>If money has moved, offer to stay while they call their bank. <a rel="noreferrer" href="https://www.scamwatch.gov.au/stop-check-protect/help-someone-whos-being-scammed">Read Scamwatch’s guidance for supporters</a>.</p>
+        </details>
+      </section>
+      <details id="bill-tools">
+        <summary>Compare bills</summary>
+        <button type="button" id="bills-help" data-lesson="bills" aria-haspopup="dialog" hidden>Show me how to copy and paste</button>
+        <details class="more">
+          <summary>Read the steps for comparing bills</summary>
+          <p>Keep this page open. In your email, select the words you need. Avoid links. On a phone, hold a word and drag the little handles if they appear. On a computer, drag across the words and right-click the selection.</p>
+          <p>Choose Copy. Come back here and press the button below the first box for the old bill. If that’s blocked, hold or right-click inside the box and choose Paste.</p>
+          <p>Repeat with the new message in the second box. Choose “Look at these two”.</p>
+        </details>
+        <p>Leave out passwords, codes, account numbers and personal details. The comparison can miss a scam.</p>
+        <p><a href="./remember.html">Choose what they asked for without copying anything →</a></p>
+        <form id="desk" autocomplete="off">
+          <div class="pair">
+            <div>
+              <p class="step">Left</p>
+              <label for="trusted">This box is for an old bill you already trust. One you have been paying for a long time. After you have copied it, press the button under the box.</label>
+              <textarea id="trusted" name="trusted" rows="8" placeholder="The old bill will show up here."></textarea>
+              <button type="button" id="paste-trusted">Put the words I copied into this box</button>
+              <button type="button" id="file-trusted">I saved the email as a file instead</button>
+              <input id="pick-trusted" type="file" accept=".eml,.txt,message/rfc822,text/plain" hidden>
             </div>
-            <div class="scene scene-back">
-              <p class="blank">This page. The box on the right.</p>
-              <div class="fake-box">The new message will show up here.</div>
-              <div class="fake-btn">Put the words I copied into this box</div>
+            <div>
+              <p class="step">Right</p>
+              <label for="message">This box is for the new message. The one that just arrived. Copy it first, in your email. Then press the button under this box. Do not type a password.</label>
+              <textarea id="message" name="message" rows="8" required placeholder="The new message will show up here."></textarea>
+              <button type="button" id="paste-message">Put the words I copied into this box</button>
+              <button type="button" id="file-message">I saved the email as a file instead</button>
+              <input id="pick-message" type="file" accept=".eml,.txt,message/rfc822,text/plain" hidden>
             </div>
           </div>
-        </div>
-        <div class="demo for-phone" aria-hidden="true">
-          <p class="cap pcap1">Press and hold in a blank spot near the top.</p>
-          <p class="cap pcap2">Drag the two handles until the whole message is shaded.</p>
-          <p class="cap pcap3">Tap Copy.</p>
-          <p class="cap pcap4">Come back. Tap the button under the second box.</p>
-          <div class="stage">
-            <div class="scene scene-mail phone-mail">
-              <div class="shade"></div>
-              <div class="finger"></div>
-              <p class="blank">Blank spot. Hold here.</p>
-              <p>From: Accounts <accounts@harb0urtimber.com.au></p>
-              <p>Please pay today to our new account.</p>
-              <div class="handle handle-top"></div>
-              <div class="handle handle-bottom"></div>
-              <div class="menu phone-menu"><p>Copy</p></div>
-            </div>
+          <div class="reference">
+            <label for="known">The website on the old bill. The new message is compared with this one. If it is the wrong business, change it before you look.</label>
+            <input id="known" name="known" type="text" autocomplete="off" spellcheck="false" placeholder="It appears here after the old bill is in the left box.">
+            <p id="known-ask" class="note"></p>
           </div>
-        </div>
-        <ol class="for-computer">
-          <li>Leave this page open. Open the email in another window.</li>
-          <li>Click once in the empty space just above the word From. Do not click a blue word.</li>
-          <li>Hold the mouse button down. Drag slowly to the bottom of the message. The words turn shaded. Let go.</li>
-          <li>Right-click the shaded words. A small list appears. Choose Copy.</li>
-          <li>Come back to this page. Press the button that says <strong>Put the words I copied into this box</strong>. Press it under the box on the right. That box is for the new message.</li>
-          <li>If the page says the button was blocked, click inside the right-hand box, right-click, and choose Paste.</li>
-          <li>Go back and do the same with an old bill you trust. Put those words in the box on the left.</li>
-          <li>Press the big button, <strong>Look at these two</strong>.</li>
-        </ol>
-        <ol class="for-phone">
-          <li>Leave this page open. Open the email or the text message.</li>
-          <li>Press your finger on a blank spot near the top and hold it there until the word turns shaded.</li>
-          <li>Two little handles appear. Drag them until the shaded part covers the whole message, including who sent it.</li>
-          <li>Tap Copy.</li>
-          <li>Come back to this page. Tap <strong>Put the words I copied into this box</strong> under the second box. That box is for the new message.</li>
-          <li>Do the same with an old bill, into the first box. Then tap <strong>Look at these two</strong>.</li>
-        </ol>
-      </div>
-    </details>
-    <p>Leave out passwords, codes, account numbers and personal details.</p>
-    <form id="desk" autocomplete="off">
-      <div class="pair">
-        <div>
-          <p class="step">Left</p>
-          <label for="trusted">This box is for an old bill you already trust. One you have been paying for a long time. After you have copied it, press the button under the box.</label>
-          <textarea id="trusted" name="trusted" rows="8" placeholder="The old bill will show up here."></textarea>
-          <button type="button" id="paste-trusted">Put the words I copied into this box</button>
-          <button type="button" id="file-trusted">I saved the email as a file instead</button>
-          <input id="pick-trusted" type="file" accept=".eml,.txt,message/rfc822,text/plain" hidden>
-        </div>
-        <div>
-          <p class="step">Right</p>
-          <label for="message">This box is for the new message. The one that just arrived. Copy it first, in your email. Then press the button under this box. Do not type a password.</label>
-          <textarea id="message" name="message" rows="8" required placeholder="The new message will show up here."></textarea>
-          <button type="button" id="paste-message">Put the words I copied into this box</button>
-          <button type="button" id="file-message">I saved the email as a file instead</button>
-          <input id="pick-message" type="file" accept=".eml,.txt,message/rfc822,text/plain" hidden>
-        </div>
-      </div>
-      <div class="reference">
-        <label for="known">The website on the old bill. The new message is compared with this one. If it is the wrong business, change it before you look.</label>
-        <input id="known" name="known" type="text" autocomplete="off" spellcheck="false" placeholder="It appears here after the old bill is in the left box.">
-        <p id="known-ask" class="note"></p>
-      </div>
-      <div class="actions">
-        <button type="submit" class="go">Look at these two</button>
-        <button type="button" id="example">Show me an example</button>
-        <button type="button" id="clear">Start again</button>
-      </div>
-      <p class="note" id="status" role="status"></p>
-    </form>
-    <section id="result" class="result" hidden>
-      <div class="pair" id="compare">
-        <article>
-          <h2>The one you know</h2>
-          <p id="known-fact" class="fact"></p>
-          <p id="known-account" class="account"></p>
-          <p id="known-contact" class="account"></p>
-        </article>
-        <article>
-          <h2>The new message</h2>
-          <p id="new-fact" class="fact"></p>
-          <p id="new-account" class="account"></p>
-          <p id="new-contact" class="account"></p>
-        </article>
-      </div>
-      <p id="compare-note" class="now"></p>
-      <button type="button" id="share">Copy this for family or the bank</button>
-      <p class="floor-label">What to do</p>
-      <p id="floor" class="floor"></p>
-      <p id="now" class="now"></p>
-      <h2>Why</h2>
-      <ul id="signals"></ul>
-      <h2>Then do these, in order</h2>
-      <ol id="steps"></ol>
-      <details class="more">
-        <summary>Show the words we noticed</summary>
-        <pre id="marked"></pre>
+          <div class="actions">
+            <button type="submit" class="go">Look at these two</button>
+            <button type="button" id="example">Show me an example</button>
+            <button type="button" id="clear">Start again</button>
+          </div>
+          <p class="note" id="status" tabindex="-1" role="status"></p>
+        </form>
+        <section id="result" class="result" hidden>
+          <div class="pair" id="compare">
+            <article>
+              <h2>The one you know</h2>
+              <p id="known-fact" class="fact"></p>
+              <p id="known-account" class="account"></p>
+              <p id="known-contact" class="account"></p>
+            </article>
+            <article>
+              <h2>The new message</h2>
+              <p id="new-fact" class="fact"></p>
+              <p id="new-account" class="account"></p>
+              <p id="new-contact" class="account"></p>
+            </article>
+          </div>
+          <p id="compare-note" class="now"></p>
+          <button type="button" id="share">Copy this for family or the bank</button>
+          <p class="floor-label">What to do</p>
+          <p id="floor" class="floor"></p>
+          <p id="now" class="now"></p>
+          <h2>Why</h2>
+          <ul id="signals"></ul>
+          <h2>Then do these, in order</h2>
+          <ol id="steps"></ol>
+          <details class="more">
+            <summary>Show the words we noticed</summary>
+            <pre id="marked"></pre>
+          </details>
+        </section>
+        <details id="assistant" class="assistant more">
+          <summary id="assistant-heading">Want someone to talk this through? This part is optional.</summary>
+          <p>The check above is the one to follow. If this helper disagrees with it, follow the check.</p>
+          <p id="assistant-status" role="status">Opening the helper. If this line stays, skip it and use the check above.</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+        </details>
       </details>
-    </section>
-    <details id="assistant" class="assistant more">
-      <summary id="assistant-heading">Want someone to talk this through? This part is optional.</summary>
-      <p>The check above is the one to follow. If this helper disagrees with it, follow the check.</p>
-      <p id="assistant-status" role="status">Opening the helper. If this line stays, skip it and use the check above.</p>
-      <div id="agent-app">
-        <div data-ns-slot="header"></div>
-        <div class="assistant-panels">
-          <div data-ns-slot="chat"></div>
-          <div data-ns-slot="agents"></div>
-        </div>
-        <div data-ns-slot="settings"></div>
-      </div>
     </details>
   </main>
   <footer>
-    <p>This is a second opinion, not a guarantee. What you paste stays on this device. It is not sent to us.</p>
-    <p>Built by Sovereign Hive Security. <a href="./interop.html">For reviewers</a>.</p>
+    <details class="about">
+      <summary>Someone sent you this link?</summary>
+      <p>Second Look is a guide to help you pause and check a request. It can’t see your messages or confirm who sent them.</p>
+      <p>If you’re unsure about this page, close it. Call the person or business on a number you already know. You don’t need to follow anyone’s instructions here.</p>
+      <p>Outside Australia, call your local emergency number if you’re in danger.</p>
+      <a href="./interop.html">For reviewers</a>
+    </details>
+    <p>Built by Sovereign Hive Security.</p>
   </footer>
   <script type="module" src="./guide-page.js"></script>
   <script type="module" src="./page.js"></script>

@@ -425,7 +425,26 @@ document.querySelector("#clear").addEventListener("click", () => {
   trusted.focus();
 });
 
+function showBills() {
+  document.querySelector("#more-help").open = true;
+  document.querySelector("#bill-tools").open = true;
+}
+
+function revealDestination() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target === form) showBills();
+  if (target?.matches("#more-help details")) {
+    document.querySelector("#more-help").open = true;
+    target.open = true;
+    target.scrollIntoView({ block: "start" });
+  }
+}
+
+window.addEventListener("hashchange", revealDestination);
+revealDestination();
+
 function loadMessageIntoBox(text, sourceLabel) {
+  showBills();
   const placed = placeIn(message, text, false);
   if (placed === "empty") {
     status.textContent = "There were no words to put in the box. Shade the email, choose Copy, then come back.";
@@ -554,12 +573,8 @@ message.addEventListener("input", () => {
   if (message.value.trim() === "") delete message.dataset.cut;
 });
 
-document.querySelector("#demo-pause").addEventListener("click", () => {
-  const paused = document.body.classList.toggle("demo-paused");
-  document.querySelector("#demo-pause").textContent = paused ? "Play the moving picture" : "Stop the moving picture";
-});
-
 window.addEventListener("paste", (event) => {
+  if (document.querySelector("dialog[open]")) return;
   const tag = document.activeElement && document.activeElement.tagName;
   if (tag === "TEXTAREA" || tag === "INPUT") return;
   const text = (event.clipboardData && event.clipboardData.getData("text/plain")) || "";
@@ -571,11 +586,13 @@ window.addEventListener("paste", (event) => {
 async function absorbIncoming() {
   const hash = location.hash || "";
   if (hash.startsWith("#msg=")) {
+    showBills();
     let text = "";
     try {
       text = decodeURIComponent(hash.slice(5));
     } catch (err) {
-      status.textContent = "That link could not be read. Copy the message instead.";
+      status.textContent = "That link could not be read. You can choose what happened on the home page.";
+      status.focus();
       console.error("hash decode failed", err instanceof Error ? err.message : "unknown error");
     }
     history.replaceState(null, "", location.pathname + location.search);
@@ -583,10 +600,12 @@ async function absorbIncoming() {
     return;
   }
   if (hash !== "#shared") return;
+  showBills();
   history.replaceState(null, "", location.pathname + location.search);
   const worker = navigator.serviceWorker && navigator.serviceWorker.controller;
   if (!worker) {
-    status.textContent = "The shared message was not waiting. Paste it instead.";
+    status.textContent = "The shared message was not waiting. You can choose what happened on the home page.";
+    status.focus();
     return;
   }
   const shared = await new Promise((resolve) => {
@@ -599,7 +618,10 @@ async function absorbIncoming() {
     worker.postMessage({ type: "claim-share" }, [channel.port2]);
   });
   if (shared.trim()) loadMessageIntoBox(shared, "Loaded from Share.");
-  else status.textContent = "Nothing was shared. Paste the message instead.";
+  else {
+    status.textContent = "Nothing was shared. You can choose what happened on the home page.";
+    status.focus();
+  }
 }
 
 if ("serviceWorker" in navigator) {

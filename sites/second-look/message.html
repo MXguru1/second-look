@@ -9,16 +9,23 @@
   <link rel="stylesheet" href="./message.css">
   <script type="module" src="./message.js"></script>
   <script type="module" src="./clarification-page.js"></script>
+  <link rel="stylesheet" href="./visual-guide.css">
+  <script type="module" src="./visual-guide.js"></script>
 </head>
 <body>
   <header><a href="./">◉ Second Look</a><a href="./recovery.html">Get help now</a></header>
   <main id="checker">
-    <h1>Feeling pressured to act?</h1>
-    <p>Check a text, email or words you remember from a call. This page checks English phrases on your device. It does not send or save your message.</p>
-    <aside><p id="always-emergency">In immediate danger? Call <a href="tel:000">000</a> in Australia or your local emergency number now.</p><p>Already paid or shared bank details? Call your bank now using the number on your card. <a href="./recovery.html">Get recovery steps</a></p></aside>
-    <p><a href="./help.html">Get help without pasting a message →</a></p>
-    <p><a href="./on-my-own.html" target="_blank" rel="noopener noreferrer">I have no one to ask (new tab) ↗</a></p>
+    <h1>Check a message</h1>
+    <aside>
+      <p id="always-emergency">In danger? Call <a href="tel:000">000</a> in Australia or your local emergency number.</p>
+      <p>Paid or shared bank details? <strong>Call your bank now</strong> using the number on your card. <a href="./recovery.html">Next steps</a></p>
+    </aside>
+    <nav class="message-help" aria-label="Other ways to get help">
+      <a href="./remember.html">Get help without typing →</a>
+      <a href="./on-my-own.html" target="_blank" rel="noopener noreferrer">I have no one to ask (new tab) ↗</a>
+    </nav>
     <form autocomplete="off">
+      <button type="button" id="copy-help" data-lesson="copy" aria-haspopup="dialog" hidden>Show me how to copy and paste</button>
       <fieldset class="mode">
         <legend>What would you like to check?</legend>
         <div>
@@ -28,7 +35,7 @@
       </fieldset>
       <p id="instructions" hidden>Use only messages from <strong>one person</strong>. Leave out your replies. Put each message on a separate line, oldest first. Use 2 to 50 messages, up to 12,000 characters in total. Blank lines don’t count.</p>
       <label for="words">What did they say?</label>
-      <small id="hint">Leave out names, account numbers, passwords and codes. A short excerpt is enough.</small>
+      <small id="hint">A few words in English are enough. Leave out names, account numbers, passwords and codes. This check runs on your device and doesn’t save or send the words.</small>
       <textarea id="words" rows="5" spellcheck="false" autocorrect="off" autocapitalize="off" aria-describedby="instructions hint" required></textarea>
       <button type="button" id="return-finding" hidden>Return to finding ↓</button>
       <div>
@@ -38,6 +45,7 @@
       </div>
       <p role="status" id="status">If the checker does not load, pause and verify through a number you already trust.</p>
     </form>
+    <p><a href="./help.html">More ways to get help without a message →</a></p>
     <section hidden id="result">
       <h2 tabindex="-1" id="summary"></h2>
       <div class="notice" id="urgent-help" hidden>For an emergency in Australia, call <a href="tel:000">000</a> now. Outside Australia, call local emergency services. Do not delay urgent help to check a message. Check any separate request for money or codes independently.</div>
@@ -114,7 +122,7 @@
     </select>
     <section aria-labelledby="preview-heading">
       <h2 id="preview-heading">Review your note</h2>
-      <p>Only the text in this box will be copied or printed. Your original messages stay out of it.</p>
+      <p>You can read this note aloud to someone you trust. If you copy or print it, only the words in this box are included.</p>
       <div id="note" tabindex="0"></div>
       <label class="approval"><input id="reviewed" type="checkbox" autocomplete="off"> I’ve reviewed this note and I’m comfortable sharing it.</label>
       <div class="tools">

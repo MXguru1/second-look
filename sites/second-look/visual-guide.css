@@ -1,0 +1,138 @@
+button[data-lesson] {
+  display: block; min-height: 46px; margin: .65rem 0; padding: .65rem .85rem; text-align: left;
+  font: 650 1rem/1.35 system-ui, sans-serif; border-radius: .65rem; border: 1px solid #699486;
+  color: #065548; background: #eff8f2; scroll-margin-block: 30vh;
+}
+button[data-lesson][hidden] { display: none; }
+button[data-lesson]::before { content: ""; display: inline-block; margin-right: .55em;
+  border-block: .38em solid transparent; border-left: .62em solid currentColor; }
+body:has(.walkthrough[open]) { overflow: hidden; }
+.walkthrough {
+  width: min(28rem, 96%); max-width: none; max-height: 96%; max-height: 96dvh;
+  margin: auto; padding: clamp(.75rem, 4vw, 1.25rem); background: #fffefa; color: #153c34;
+  border: 0; border-radius: 1.2rem; font: 1.0625rem/1.45 system-ui,sans-serif; overscroll-behavior: contain;
+}
+.walkthrough::backdrop { background: #081f1cc2; }
+.walkthrough :is(.walk-head, .devices, .controls) { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.walkthrough .walk-head { justify-content: space-between; margin-bottom: .55rem; }
+.walkthrough h2 { font: bold 1.5rem/1.15 Georgia,serif; margin: 0; }
+.walkthrough button[type=button] {
+  font: 650 1rem/1.3 system-ui,sans-serif; min-height: 46px; min-width: 0; cursor: pointer; flex: 1 1 auto;
+  color: #124b41; background: #e7f0ec; border: 1px solid transparent; border-radius: .6rem; margin: 0; padding: .55rem;
+}
+.walkthrough .walk-head button { background: transparent; flex: 0 1 auto; text-decoration: underline; }
+.walkthrough .devices button[aria-pressed=true] { background: #fff; border-color: #006354; box-shadow: inset 0 0 0 1px #006354; }
+.walkthrough .controls .play { background: #006354; color: white; flex: 1 0 min(100%, 7.4rem); }
+.walkthrough .voice:not([hidden]) { display: flex; gap: .4rem; margin-bottom: .45rem; }
+.walkthrough .voice [hidden] { display: none; }
+.walkthrough .voice button { padding-inline: .35rem; }
+.walkthrough .read::before { content: ""; display: inline-block; width: .95em; height: .85em;
+  margin-right: .45em; background: currentColor; clip-path: polygon(0 33%,35% 33%,80% 0,80% 100%,35% 67%,0 67%); }
+.walkthrough.narrating .elapsed { display: none; }
+.walkthrough button:disabled { cursor: default; background: #f1f3ef; color: #576660; opacity: 1; }
+.walkthrough .count { color: #006354; font-weight: 650; font-size: .95rem; }
+.walkthrough h3 { font: bold 1.5rem/1.2 Georgia,serif; margin: .25rem 0; }
+.walkthrough .instruction { margin: .3rem 0 1rem; min-height: 5.8em; }
+.walkthrough .example { color: #476159; font-size: .94rem; text-align: center; margin: .7rem 0 0; }
+
+/* A fixed demonstration, sized to the available space. The caption repeats the action as text. */
+.walkthrough .picture {
+  container-type: inline-size; background: #e2efe9; border: 1px solid #bdd5c9; border-radius: .8rem;
+  overflow: hidden; margin: .8rem 0; user-select: none; pointer-events: none;
+}
+.walkthrough .screen {
+  position: relative; font: 600 1rem/1.3 system-ui, sans-serif; font-size: 5cqw;
+  height: 10.6em; text-align: center; --x: 13.7em; --y: 7.8em;
+}
+.walkthrough .mock-title { padding: .8em 0; font-size: .92em; }
+.walkthrough .bubble, .walkthrough .file-row, .walkthrough .dots, .walkthrough .tabs {
+  position: absolute; top: 4.2em; inset-inline: 1.3em; padding: .95em .2em; background: white;
+  border: 1px solid #75988b; border-radius: .55em; box-shadow: 0 .25em .3em #224d3f0c;
+}
+.walkthrough .bubble span {
+  position: relative; font: 600 1.18em/1.3 Consolas, monospace; color: #102f41;
+  background: linear-gradient(#addefe,#addefe) left center / 100% 100% no-repeat;
+}
+.touch:is([data-scene=select],[data-scene=hold]) .bubble span::before,
+.touch:is([data-scene=select],[data-scene=hold]) .bubble span::after {
+  content: ""; position: absolute; width: .12em; top: 0; bottom: 0; background: #155b9a;
+  left: 0; box-shadow: 0 -.69em 0 .13em #155b9a; clip-path: polygon(-200% -70%,300% -70%,300% 0,100% 0,100% 100%,0 100%,0 0,-200% 0);
+}
+.touch:is([data-scene=select],[data-scene=hold]) .bubble span::after { left: 100%; transform: rotate(180deg); }
+[data-scene=hold] .bubble span { background-size: 38.5% 100%; }
+.touch[data-scene=hold] .bubble span::after { left: 38.5%; }
+.walkthrough .popup {
+  position: absolute; top: 2em; left: 6.9em; width: 6.2em; background: #143632; border-radius: .45em;
+  color: white; padding: .38em; box-shadow: 0 .2em .3em #10252333;
+}
+:is([data-scene=box],[data-scene=paste],[data-scene=pasted]) .bubble { border: .12em solid #006354; }
+[data-scene=box] .bubble span { visibility: hidden; }
+:is([data-scene=paste],[data-scene=pasted]) .bubble span { background: none; }
+[data-scene=box] .bubble::after {
+  content: ""; position: absolute; left: 1.4em; top: 1.05em; width: .12em; height: 1.25em; background: #006354;
+}
+.walkthrough .tabs { display: flex; justify-content: space-around; padding: .6em; align-items: center; }
+.walkthrough .tabs b { background: #dceee6; border-bottom: .2em solid #006354; padding: .55em; }
+.walkthrough .file-row { top: 2.8em; padding: .65em .25em; }
+.walkthrough .mock-button, .walkthrough .dots {
+  position: absolute; inset-inline: 1.3em; top: 5.9em; border-radius: .55em; padding: .65em .3em;
+}
+.walkthrough .mock-button { color: white; background: #006354; }
+[data-scene=saved] .file-row, [data-scene=review] .file-row { top: 4em; }
+:is([data-scene=review],[data-scene=report]) .file-row::before,
+[data-scene=saved] .file-row::before { content: "✓"; margin-right: .5em; border: 2px solid #006354; padding: 0 .16em; border-radius: .2em; }
+.walkthrough .point { position: absolute; left: var(--x); top: var(--y); width: 2em; height: 2.3em; }
+.walkthrough .point::before {
+  content: ""; position: absolute; width: 2.7em; height: 2.7em; border-radius: 50%; top: -1.35em; left: -1.35em;
+  border: .13em solid #a94212; background: #ffb35344; box-shadow: 0 0 0 2px white;
+}
+.walkthrough .point svg { position: relative; width: 100%; fill: #17362f; stroke: white; stroke-width: 2; left: -.1em; top: -.1em; }
+.walkthrough .touch .point svg { width: 115%; fill: #fff4d8; stroke: #633218; left: -.7em; }
+[data-scene=hold] .screen { --x: 7.2em; --y: 6.5em; }
+[data-scene=select] .screen { --x: 14.55em; --y: 6.6em; }
+[data-scene=menu] .screen, [data-scene=box] .screen { --x: 7.4em; --y: 6.35em; }
+[data-scene=copy] .screen, [data-scene=paste] .screen { --x: 12.15em; --y: 3.34em; }
+[data-scene=return] .screen { --x: 14em; --y: 6.55em; }
+[data-scene=review] .screen { --x: 3.2em; --y: 5.5em; }
+[data-scene=saved] .point, [data-scene=pasted] .point { display: none; }
+
+/* Manual steps are stills. Play animates once per step and pauses in place. */
+.walkthrough .elapsed { height: .25rem; background: #006354; transform-origin: left; transform: scaleX(0); }
+.walkthrough.timed .elapsed { animation: walk-clock 10s linear both; }
+@keyframes walk-clock { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: no-preference) {
+  .walkthrough.timed .point { animation: walk-tap 5s ease-in-out both; }
+  .walkthrough.timed .point::before { animation: walk-ring 5s ease-in-out both; }
+  .walkthrough.timed [data-scene=select] .point { animation: walk-drag 6s ease-in-out both; }
+  .walkthrough.timed [data-scene=select] .bubble span { animation: walk-select 6s ease-in-out both; }
+  .walkthrough.timed .touch[data-scene=select] .bubble span::after { animation: walk-handle 6s ease-in-out both; }
+  .walkthrough.timed :is([data-scene=menu],[data-scene=box]) .popup,
+  .walkthrough.timed [data-scene=paste] .bubble span { animation: walk-show 5s ease both; }
+  .walkthrough.timed [data-scene=hold] .bubble span { animation: walk-hold 5s ease both; }
+  .walkthrough.timed [data-scene=hold] .bubble span::before,
+  .walkthrough.timed [data-scene=hold] .bubble span::after { animation: walk-show 5s ease both; }
+  .walkthrough.timed [data-scene=paste] .point { animation: walk-tap 5s ease-in-out both, walk-lift 5s ease both; }
+  .walkthrough.timed [data-scene=phrase] .dots { animation: walk-type 6s steps(15) both; }
+}
+@keyframes walk-tap { 0%,12% { transform: translate(2em,2.2em); } 62%,100% { transform: none; } }
+@keyframes walk-ring { 0%,48% { opacity: 0; transform: scale(1.5); } 72% { opacity: 1; transform: scale(.85); } }
+@keyframes walk-drag { 0%,20% { transform: translateX(var(--offset,-9em)); } 90%,100% { transform: none; } }
+@keyframes walk-select { 0%,20% { background-size: var(--start,0%) 100%; } 90%,100% { background-size: 100% 100%; } }
+@keyframes walk-handle { 0%,20% { left: 38.5%; } 90%,100% { left: 100%; } }
+@keyframes walk-hold { 0%,60% { background-size: 0% 100%; } 85%,100% { background-size: 38.5% 100%; } }
+@keyframes walk-show { 0%,60% { opacity: 0; } 85%,100% { opacity: 1; } }
+@keyframes walk-lift { 0%,74% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes walk-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.walkthrough .touch { --offset: -5.6em; --start: 38.5%; }
+.walkthrough.timed:not(.playing) .picture *, .walkthrough.timed:not(.playing) .picture *::before,
+.walkthrough.timed:not(.playing) .picture *::after { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .walkthrough .elapsed { opacity: 0; } }
+@media (max-height: 700px) {
+  .walkthrough .instruction { min-height: 0; margin-bottom: .6rem; }
+  .walkthrough .picture { max-width: 19rem; margin: .45rem auto; }
+}
+@media (max-height: 600px) {
+  .walkthrough .picture { max-width: 15rem; }
+  .walkthrough .example { margin-top: .35rem; }
+}
+@media print { .walkthrough, button[data-lesson] { display: none !important; } }
